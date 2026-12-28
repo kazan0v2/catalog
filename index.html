@@ -206,6 +206,36 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 #ps4InlineDetails .dzoomcontent img{display:block;max-width:100%;max-height:90vh;object-fit:contain}
 #ps4InlineDetails .dzoomclose{position:absolute;top:12px;left:15px;color:white;background:none;border:0;font-size:36px;cursor:pointer}
 @media(max-width:650px){#ps4InlineDetails .dhead{grid-template-columns:1fr}#ps4InlineDetails .dcard{padding:16px}#ps4InlineDetails .dwm{font-size:11px;gap:5px;padding:5px 8px}}
+/* ==== إضافات: زر اطلب لعبة + زر مشاركة اللعبة ==== */
+.controls-container{flex-wrap:wrap;gap:10px;align-items:center}
+.controls-container .search-box{flex:1 1 240px;min-width:0}
+.request-open{flex:0 0 auto;white-space:nowrap;font-family:'Cairo',sans-serif;font-weight:800;font-size:.95rem;padding:13px 18px;border-radius:30px;border:2px solid #007bff;background:var(--card-bg);color:#007bff;cursor:pointer;box-shadow:0 6px 18px var(--shadow-color);transition:transform .2s ease,background-color .3s ease,color .3s ease}
+.request-open:hover{transform:scale(1.04);background:#007bff;color:#fff}
+[data-theme="dark"] .request-open{border-color:var(--neon-color);color:var(--neon-color)}
+[data-theme="dark"] .request-open:hover{background:var(--neon-color);color:#111}
+.request-shade{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2400}
+.request-shade[hidden]{display:none!important}
+.request-panel{position:fixed;z-index:2500;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);width:min(420px,calc(100% - 32px));max-height:calc(100vh - 60px);overflow:auto;background:var(--card-bg);color:var(--text-color);border:1px solid var(--input-border);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.28);padding:20px;font-family:'Cairo',sans-serif;direction:rtl;text-align:right;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.request-panel.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.request-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.request-top h2{font-size:1.15rem;font-weight:900;margin:0;color:var(--header-color)}
+.request-close{border:0;background:transparent;color:var(--text-color);font-size:1.8rem;line-height:1;cursor:pointer;padding:0 6px;border-radius:10px}
+.request-close:hover{color:#ff3b30}
+.request-hint{font-size:.86rem;color:#888;margin:0 0 14px;line-height:1.8}
+[data-theme="dark"] .request-hint{color:#aaa}
+.request-label{display:block;font-size:.85rem;font-weight:800;margin:0 0 6px}
+.request-input{width:100%;padding:12px 14px;font-family:'Cairo',sans-serif;font-size:.95rem;border:2px solid var(--input-border);border-radius:14px;background:var(--input-bg);color:var(--text-color);outline:none;margin-bottom:12px;transition:border-color .3s ease}
+.request-input:focus{border-color:#007bff}
+[data-theme="dark"] .request-input:focus{border-color:var(--neon-color)}
+.request-error{background:rgba(255,59,48,.12);color:#d90429;font-size:.85rem;font-weight:800;border-radius:12px;padding:9px 12px;margin:0 0 12px}
+.request-error[hidden]{display:none!important}
+[data-theme="dark"] .request-error{color:#ff6b60}
+.request-send{width:100%;border:0;border-radius:30px;background:#25d366;color:#fff;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:900;padding:13px 18px;cursor:pointer;box-shadow:0 10px 22px rgba(37,211,102,.35);transition:transform .2s ease,background-color .3s ease}
+.request-send:hover{transform:translateY(-1px);background:#20ba5a}
+#ps4InlineDetails .dactions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+#ps4InlineDetails .dactions .dcontact{margin-top:0}
+#ps4InlineDetails .dshare{display:inline-block;background:#007bff;color:#fff;border:0;border-radius:24px;padding:10px 20px;font-family:'Cairo',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:transform .2s ease,background-color .3s ease}
+#ps4InlineDetails .dshare:hover{transform:translateY(-1px);background:#0069d9}
 </style>
 </head>
 <body data-theme="dark">
@@ -240,6 +270,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="ابحث عن اسم المنتج...">
         </div>
+        <button type="button" class="request-open" id="requestOpen" aria-controls="requestPanel" aria-expanded="false">➕ اطلب لعبة</button>
     </div>
 
     <!-- Compact side drawer for saved and recently viewed games. -->
@@ -260,7 +291,24 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         <div class="no-results" id="noResults">عذراً، لم يتم العثور على أي نتائج مطابقة لبحثك.</div>
     </main>
 
-    <a href="https://wa.me/2001022571269" class="whatsapp-float" target="_blank" title="تواصل عبر واتساب">💬</a>
+    <a href="https://wa.me/201022571269" class="whatsapp-float" target="_blank" title="تواصل عبر واتساب">💬</a>
+
+    <!-- بانل «اطلب لعبة» -->
+    <div class="request-shade" id="requestShade" hidden></div>
+    <div class="request-panel" id="requestPanel" role="dialog" aria-modal="true" aria-labelledby="requestTitle" aria-hidden="true" inert>
+        <div class="request-top">
+            <h2 id="requestTitle">➕ اطلب لعبة</h2>
+            <button type="button" class="request-close" id="requestClose" aria-label="إغلاق">×</button>
+        </div>
+        <p class="request-hint">مش لاقي لعبة في الكتالوج؟ اكتب اسمها وهنبعت طلبك على واتساب.</p>
+        <label class="request-label" for="requestName">اسم اللعبة</label>
+        <input type="text" id="requestName" class="request-input" placeholder="مثال: God of War" autocomplete="off">
+        <label class="request-label" for="requestNotes">ملاحظات (الجهاز أو أي تفاصيل)</label>
+        <input type="text" id="requestNotes" class="request-input" placeholder="اختياري">
+        <div class="request-error" id="requestError" role="alert" hidden>اكتب اسم اللعبة الأول.</div>
+        <button type="button" class="request-send" id="requestSend">📤 ابعت الطلب على واتساب</button>
+    </div>
+
 
     <script src="games-data.js"></script>
     <script>
@@ -524,7 +572,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
   document.querySelectorAll('[data-favorite]').forEach(b=>{const on=fav.includes(b.dataset.favorite);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
   const fb=document.getElementById('ps4Favorites'),fl=document.getElementById('ps4FavoritesList');fl.replaceChildren();const ids=fav.filter(id=>find(id));fb.hidden=!ids.length;
   ids.forEach(id=>{const a=row(id);if(a)fl.appendChild(a)});
-  if(ids.length){const order=document.createElement('button');order.type='button';order.className='ps4-order';order.textContent='اطلب كل الألعاب بواتساب';order.onclick=()=>{const titles=ids.map(find).filter(Boolean).map(g=>'• '+g.title);window.open('https://wa.me/2001022571269?text='+encodeURIComponent('السلام عليكم، عايز أطلب الألعاب دي:\n'+titles.join('\n')),'_blank','noopener')};fl.appendChild(order)}
+  if(ids.length){const order=document.createElement('button');order.type='button';order.className='ps4-order';order.textContent='اطلب كل الألعاب بواتساب';order.onclick=()=>{const titles=ids.map(find).filter(Boolean).map(g=>'• '+g.title);window.open('https://wa.me/201022571269?text='+encodeURIComponent('السلام عليكم، عايز أطلب الألعاب دي:\n'+titles.join('\n')),'_blank','noopener')};fl.appendChild(order)}
   const rb=document.getElementById('ps4Recently'),rl=document.getElementById('ps4RecentlyList');rl.replaceChildren();const shown=recent.filter(id=>find(id)).slice(0,4);rb.hidden=!shown.length;shown.forEach(id=>{const a=row(id);if(a)rl.appendChild(a)});
  }
  document.addEventListener('click',e=>{const b=e.target.closest('[data-favorite]');if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.favorite;fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];save(favKey,fav);render()});
@@ -579,14 +627,15 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
   const g=GAMES.find(x=>String(x.id)===String(id));if(!g){close(push);return;}
   current=String(id);if(push)history.pushState({page:'game',id:current},'','index.html?game='+encodeURIComponent(current));
   document.body.classList.add('ps4-detail-open');document.title=g.title+' | كتالوج PS4';
-  root.innerHTML=`<nav class="dnav"><button type="button" class="dback">→ الرجوع للكتالوج</button></nav><article class="dcard"><div class="dhead"><img class="dcover"><div><div class="dmeta">🎮 تفاصيل لعبة PS4</div><h1 class="dtitle"></h1><div class="dbadge" hidden></div><p class="ddesc"></p><a class="dcontact" target="_blank" rel="noopener">💬 استفسر عن اللعبة واتساب</a></div></div><section class="dsection dvideoSection" hidden><h2>▶️ فيديو اللعبة</h2><div class="dvideo"></div><div class="dcontrols dvcontrols" hidden><button type="button" class="dvprev">❯ السابق</button><span class="dvcounter"></span><button type="button" class="dvnext">التالي ❮</button></div></section><section class="dsection dphotosSection" hidden><h2>📸 صور من داخل اللعبة</h2><div class="dphoto"><img class="dactive" alt="صورة من اللعبة"><span class="dwm">بطرس - 01022571269 <span class="call">☎ اتصال</span><span class="wa">واتساب</span></span></div><div class="dcontrols dpcontrols" hidden><button type="button" class="dpprev">❯ السابق</button><span class="dpcounter"></span><button type="button" class="dpnext">التالي ❮</button></div></section></article><div class="dzoom"><button class="dzoomclose" type="button" aria-label="إغلاق">×</button><div class="dzoomcontent"><img class="dzoomimg" alt="صورة مكبرة"><span class="dwm">بطرس - 01022571269 <span class="call">☎ اتصال</span><span class="wa">واتساب</span></span></div></div>`;
+  root.innerHTML=`<nav class="dnav"><button type="button" class="dback">→ الرجوع للكتالوج</button></nav><article class="dcard"><div class="dhead"><img class="dcover"><div><div class="dmeta">🎮 تفاصيل لعبة PS4</div><h1 class="dtitle"></h1><div class="dbadge" hidden></div><p class="ddesc"></p><div class="dactions"><a class="dcontact" target="_blank" rel="noopener">💬 استفسر عن اللعبة واتساب</a><button type="button" class="dshare">🔗 شارك اللعبة</button></div></div></div><section class="dsection dvideoSection" hidden><h2>▶️ فيديو اللعبة</h2><div class="dvideo"></div><div class="dcontrols dvcontrols" hidden><button type="button" class="dvprev">❯ السابق</button><span class="dvcounter"></span><button type="button" class="dvnext">التالي ❮</button></div></section><section class="dsection dphotosSection" hidden><h2>📸 صور من داخل اللعبة</h2><div class="dphoto"><img class="dactive" alt="صورة من اللعبة"><span class="dwm">بطرس - 01022571269 <span class="call">☎ اتصال</span><span class="wa">واتساب</span></span></div><div class="dcontrols dpcontrols" hidden><button type="button" class="dpprev">❯ السابق</button><span class="dpcounter"></span><button type="button" class="dpnext">التالي ❮</button></div></section></article><div class="dzoom"><button class="dzoomclose" type="button" aria-label="إغلاق">×</button><div class="dzoomcontent"><img class="dzoomimg" alt="صورة مكبرة"><span class="dwm">بطرس - 01022571269 <span class="call">☎ اتصال</span><span class="wa">واتساب</span></span></div></div>`;
   const $=sel=>root.querySelector(sel);
   $('.dback').onclick=()=>close(true);$('.dcover').src=g.cover||'';$('.dcover').alt=g.title;$('.dtitle').textContent=g.title;$('.ddesc').textContent=g.description||'';
   if(g.badge){$('.dbadge').hidden=false;$('.dbadge').textContent=g.badge;}
   const infoFields=[['الشارات',(g.highlights||[]).join(' • ')],['النوع',g.genre],['اللاعبون',g.players],['الحجم التقريبي',g.size],['الإنترنت',g.online]].filter(x=>x[1]);
   if(infoFields.length){const box=document.createElement('div');box.className='ps4-info';for(const [label,val] of infoFields){const x=document.createElement('span');x.textContent=label+': '+val;box.appendChild(x)}$('.ddesc').after(box)}
   window.ps4MarkRecently?.(g.id);
-  $('.dcontact').href='https://wa.me/2001022571269?text='+encodeURIComponent('عايز أستفسر عن لعبة '+g.title);
+  $('.dcontact').href='https://wa.me/201022571269?text='+encodeURIComponent('عايز أستفسر عن لعبة '+g.title);
+  $('.dshare').onclick=()=>{const url=location.origin+location.pathname.replace(/[^/]*$/,'')+'game.html?id='+encodeURIComponent(g.id);const text='شوف لعبة '+g.title+' في كتالوج بطرس 🎮';if(navigator.share){navigator.share({title:g.title,text:text,url:url}).catch(()=>{});}else{window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener');}};
   const videos=(Array.isArray(g.videos)?g.videos:(g.youtube?[g.youtube]:[])).map(videoId).filter(Boolean);
   if(videos.length){$('.dvideoSection').hidden=false;$('.dvcontrols').hidden=videos.length<=1;let at=0;
    const render=n=>{at=(n+videos.length)%videos.length;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+videos[at];f.title='فيديو اللعبة';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.loading='lazy';$('.dvideo').replaceChildren(f);$('.dvcounter').textContent=(at+1)+' / '+videos.length;};
@@ -607,6 +656,41 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
  window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('game');if(id!==null)show(id,false);else close(false);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')root.querySelector('.dzoom.open')?.classList.remove('open');});
  const initial=new URLSearchParams(location.search).get('game');if(initial!==null)show(initial,false);
+})();
+</script>
+<script>
+/* طلب لعبة: بانل + إرسال الطلب على واتساب (بدون أي مكتبات خارجية) */
+(()=>{
+ const openBtn=document.getElementById('requestOpen');
+ const panel=document.getElementById('requestPanel');
+ const shade=document.getElementById('requestShade');
+ const closeBtn=document.getElementById('requestClose');
+ const nameInput=document.getElementById('requestName');
+ const notesInput=document.getElementById('requestNotes');
+ const sendBtn=document.getElementById('requestSend');
+ const err=document.getElementById('requestError');
+ if(!openBtn||!panel||!sendBtn)return;
+ const setOpen=o=>{
+  panel.classList.toggle('open',o);
+  panel.setAttribute('aria-hidden',String(!o));
+  if(o)panel.removeAttribute('inert');else panel.setAttribute('inert','');
+  shade.hidden=!o;
+  openBtn.setAttribute('aria-expanded',String(o));
+  if(o){err.hidden=true;setTimeout(()=>nameInput.focus(),80);}
+ };
+ openBtn.addEventListener('click',()=>setOpen(true));
+ closeBtn.addEventListener('click',()=>setOpen(false));
+ shade.addEventListener('click',()=>setOpen(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))setOpen(false)});
+ sendBtn.addEventListener('click',()=>{
+  const name=nameInput.value.trim();
+  if(!name){err.hidden=false;nameInput.focus();return;}
+  err.hidden=true;
+  const notes=notesInput.value.trim();
+  const msg='طلب لعبة: '+name+(notes?'\n'+notes:'');
+  window.open('https://wa.me/201022571269?text='+encodeURIComponent(msg),'_blank','noopener');
+ });
+ nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendBtn.click();}});
 })();
 </script>
 </body>
