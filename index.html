@@ -9,13 +9,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --bg-color: #f4f7f6;
+            --bg-color: #f6f1e7;
             --card-bg: #ffffff;
             --text-color: #222222;
             --header-color: #111111;
-            --input-bg: #fafafa;
-            --input-border: #e0e0e0;
-            --shadow-color: rgba(0,0,0,0.06);
+            --input-bg: #fdfaf3;
+            --input-border: #e7ddcb;
+            --shadow-color: rgba(92,68,35,0.10);
+            --card-shadow: 0 10px 24px rgba(92,68,35,0.10), 0 2px 5px rgba(92,68,35,0.06);
+            --card-shadow-hover: 0 18px 34px rgba(92,68,35,0.17), 0 3px 8px rgba(92,68,35,0.09);
             --neon-color: #00d4ff;
         }
         [data-theme="dark"] {
@@ -26,6 +28,8 @@
             --input-bg: #2a2a2a;
             --input-border: #444444;
             --shadow-color: rgba(0,0,0,0.4);
+            --card-shadow: 0 12px 28px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.4);
+            --card-shadow-hover: 0 20px 42px rgba(0,0,0,0.66), 0 3px 9px rgba(0,0,0,0.5);
             --neon-color: #00ffcc;
         }
         * {
@@ -88,7 +92,7 @@
         .sub-announcement {
             text-align: center;
             font-size: 1.15rem;
-            color: #28a745;
+            color: #1c7a33;
             font-weight: 800;
             margin-bottom: 10px;
             text-shadow: 0 0 10px rgba(40,167,69,0.2);
@@ -103,12 +107,13 @@
         .search-box input:focus { border-color: #007bff; box-shadow: 0 5px 20px rgba(0,123,255,0.15); }
         .search-box::after { content: '🔍'; position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; }
         .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .catalog-item { background: var(--card-bg); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px var(--shadow-color); transition: transform 0.5s cubic-bezier(0.25,1,0.5,1), box-shadow 0.5s ease; perspective: 1000px; cursor: pointer; border: 1px solid var(--input-border); }
-        .catalog-item:hover { transform: translateY(-10px) rotateX(3deg) rotateY(-3deg); box-shadow: -15px 20px 40px rgba(0,0,0,0.2); }
-        .image-wrapper { width: 100%; height: 240px; background-color: var(--input-bg); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; padding: 10px; }
+        .catalog-item { background: var(--card-bg); border-radius: 22px; overflow: hidden; box-shadow: var(--card-shadow); transition: transform 0.5s cubic-bezier(0.25,1,0.5,1), box-shadow 0.5s ease; perspective: 1000px; cursor: pointer; border: 1px solid var(--input-border); }
+        .catalog-item:hover { transform: translateY(-10px) rotateX(3deg) rotateY(-3deg); box-shadow: var(--card-shadow-hover); }
+        .image-wrapper { width: 100%; aspect-ratio: 4 / 5; background-color: var(--input-bg); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; padding: 10px; }
         .game-image-link { display:flex; align-items:center; justify-content:center; width:100%; height:100%; cursor:pointer; }
         .game-image-link:focus-visible { outline:3px solid #007bff; outline-offset:-4px; border-radius:8px; }
-        .image-wrapper img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.6s ease; }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; transition: transform 0.6s ease; }
+        .image-wrapper img.cover-contain { object-fit: contain; }
         .catalog-item:hover .image-wrapper img { transform: scale(1.08); }
         .game-badge { position:absolute; top:12px; right:12px; background:linear-gradient(135deg,#ff3b30,#d90429); color:#fff; font-size:.86rem; font-weight:800; padding:6px 12px; border-radius:999px; box-shadow:0 8px 18px rgba(217,4,41,.28); z-index:2; letter-spacing:.2px; }
                 [data-theme="dark"] .game-badge { box-shadow:0 10px 24px rgba(255,59,48,.24); }
@@ -118,13 +123,13 @@
         .item-title { font-size: 1.15rem; font-weight: 600; color: var(--text-color); margin-bottom: 8px; transition: color 0.3s ease; }
         .catalog-item:hover .item-title { color: #007bff; }
         [data-theme="dark"] .catalog-item:hover .item-title { color: #00ffcc; }
-        .item-phone { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.95rem; font-weight: 700; color: #28a745; background-color: #e8f5e9; padding: 6px 14px; border-radius: 20px; direction: ltr; text-decoration: none; transition: background-color 0.3s ease, transform 0.2s ease; }
+        .item-phone { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.95rem; font-weight: 700; color: #1c7a33; background-color: #e8f5e9; padding: 6px 14px; border-radius: 20px; direction: ltr; text-decoration: none; transition: background-color 0.3s ease, transform 0.2s ease; }
         .item-phone:hover { background-color: #d0f0d4; transform: scale(1.03); }
         [data-theme="dark"] .item-phone { background-color: rgba(40,167,69,0.2); color: #4cd964; }
         .whatsapp-float { position: fixed; bottom: 25px; left: 25px; background-color: #25d366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 6px 20px rgba(37,211,102,0.4); z-index: 1000; text-decoration: none; transition: transform 0.3s ease, background-color 0.3s ease; animation: pulse-whatsapp 2s infinite; }
         .whatsapp-float:hover { transform: scale(1.15) rotate(10deg); background-color: #20ba5a; }
         @keyframes pulse-whatsapp { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); } 70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
-        .no-results { text-align: center; grid-column: 1 / -1; padding: 40px; font-size: 1.2rem; color: #888; display: none; }
+        .no-results { text-align: center; grid-column: 1 / -1; padding: 40px; font-size: 1.2rem; color: #6b6357; display: none; }
 
 /* Keep catalog music and its original toolbar alive during detail navigation. */
 /* Feature extensions only; existing catalog styles are unchanged */
@@ -241,7 +246,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 .request-top h2{font-size:1.15rem;font-weight:900;margin:0;color:var(--header-color)}
 .request-close{border:0;background:transparent;color:var(--text-color);font-size:1.8rem;line-height:1;cursor:pointer;padding:0 6px;border-radius:10px}
 .request-close:hover{color:#ff3b30}
-.request-hint{font-size:.86rem;color:#888;margin:0 0 14px;line-height:1.8}
+.request-hint{font-size:.86rem;color:#6b6357;margin:0 0 14px;line-height:1.8}
 [data-theme="dark"] .request-hint{color:#aaa}
 .request-label{display:block;font-size:.85rem;font-weight:800;margin:0 0 6px}
 .request-input{width:100%;padding:12px 14px;font-family:'Cairo',sans-serif;font-size:.95rem;border:2px solid var(--input-border);border-radius:14px;background:var(--input-bg);color:var(--text-color);outline:none;margin-bottom:12px;transition:border-color .3s ease}
@@ -544,6 +549,17 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 
         // ========== البحث، الوضع المظلم، العدّاد ==========
         const searchInput = document.getElementById('searchInput');
+        // الأغلفة اللي نسبتھا بعيدة عن نسبة الكارت (زي المربعة: Truck Driver و God of War و Tina's Toy) تتعرض كاملة بدل ما تتقص
+        document.querySelectorAll('.image-wrapper img').forEach(img => {
+            const fitCover = () => {
+                if (!img.naturalWidth || !img.naturalHeight) return;
+                const ratio = img.naturalWidth / img.naturalHeight;
+                // الغلاف البعيد عن نسبة الكارت بيتعرض كامل بدل ما يتقص منه جزء مهم
+                if (ratio > 0.84 || ratio < 0.745) img.classList.add('cover-contain');
+            };
+            if (img.complete) fitCover(); else img.addEventListener('load', fitCover, { once: true });
+        });
+
         const catalogItems = document.querySelectorAll('.catalog-item');
         const noResults = document.getElementById('noResults');
         const liveCounter = document.getElementById('liveCounter');
