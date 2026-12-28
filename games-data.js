@@ -795,5 +795,22 @@ const GAMES = [
     "players": "1",
     "size": "107GB",
     "online": "بدون نت"
+  },
+  {
+    "id": 39,
+    "title": "Blur",
+    "cover": "assets/covers/cover-39.jpg",
+    "description": "لعبة سباق سيارات بأسلوب أركيد، بتجمع سرعة العربيات مع أسلحة وقدرات خاصة بتستخدمها ضد المنافسين. سباقات سريعة في شوارع مدن حقيقية، وأكثر من ٥٠ عربية، وتقدر تلعب مع أصحابك على نفس الجهاز بأربع لاعبين.",
+    "videos": [
+      "https://www.youtube.com/watch?v=yBDLMzwMAdc"
+    ],
+    "images": [],
+    "highlights": [
+      "جديدة"
+    ],
+    "genre": "سباق – سيارات – أركيد",
+    "players": "1 - 4",
+    "online": "بدون نت",
+    "size": "6GB"
   }
 ];
