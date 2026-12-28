@@ -140,7 +140,7 @@ const GAMES = [
   {
     "id": 7,
     "title": "UNCHARTED THE LOST LEGACY",
-    "cover": "assets/covers/cover-7.png",
+    "cover": "assets/covers/cover-7.jpg",
     "description": "مغامرة سينمائية مليانة أكشن واستكشاف، بتسافر فيها وسط آثار ومعابد قديمة بحثًا عن كنز أسطوري. هتواجه أعداء، وتحل ألغاز، وتدخل مطاردات ومواقف خطيرة، وسط مناظر طبيعية رائعة وأحداث مشوقة من البداية للنهاية.",
     "videos": [
       "https://youtu.be/i8qzBkHjk_0?si=YUjv7EfmF3xcRYL2"
@@ -473,7 +473,7 @@ const GAMES = [
   {
     "id": 22,
     "title": "Naruto.Shippuden.Ultimate.Ninja.Storm.4",
-    "cover": "assets/covers/cover-22.png",
+    "cover": "assets/covers/cover-22.jpg",
     "badge": "مترجمة",
     "description": "ادخل عالم ناروتو وعيش أشهر المعارك بين شخصيات الأنمي المحبوبة. استخدم تقنيات النينجا والهجمات الخاصة، وواجه خصومك في قتالات سريعة ومليانة مؤثرات بصرية، واستمتع بلحظات مميزة من قصة ناروتو شيبودن.",
     "videos": [
@@ -552,7 +552,7 @@ const GAMES = [
   {
     "id": 26,
     "title": "Red.Dead.Redemption 2",
-    "cover": "assets/covers/cover-26.png",
+    "cover": "assets/covers/cover-26.jpg",
     "description": "واحدة من أروع تجارب العالم المفتوح، بتعيش فيها حياة آرثر مورجان وسط عصابة في الغرب الأمريكي. استكشف الجبال والغابات والمدن، واركب الخيل، وادخل معارك ومطاردات، واستمتع بقصة قوية وعالم مليان تفاصيل واقعية.",
     "videos": [
       "https://youtu.be/ASAJfbLILg8?si=VDvC3TdemMdC2Hqb"
@@ -731,7 +731,7 @@ const GAMES = [
   {
     "id": 35,
     "title": "naruto x Boruto Ultimate",
-    "cover": "assets/covers/cover-35.png",
+    "cover": "assets/covers/cover-35.jpg",
     "badge": "مترجمة",
     "description": "لعبة قتال وأكشن حماسية تجمع بين شخصيات أنمي ناروتو وبوروتو. وتضم أكبر عدد من الشخصيات القابلة للعب في سلسلة Ultimate Ninja STORM، بالإضافة إلى طور قصة مميز يغطي أبرز أحداث قصة ناروتو وساسكي وطور قصة خاص وجديد كلياً لـ بوروتو.",
     "videos": [
