@@ -177,18 +177,6 @@ body.ps4-detail-open .ps4-library-drawer,body.ps4-detail-open .ps4-library-shade
 @media(max-width:650px){.ps4-library-launch{top:42%;padding:9px 7px}.ps4-library-drawer{width:min(355px,94vw)}.ps4-library-top{padding-top:24px}}
     
 /* ===== تحسينات شكل: هيدر لازق + ظهور ناعم للكروت + زر فوق + زوم الصورة ===== */
-.cat-sticky{position:sticky;top:0;z-index:900;background:var(--bg-color);padding:4px 0 2px;transition:box-shadow .25s ease,background-color .3s ease}
-.cat-sticky.is-stuck{box-shadow:0 10px 22px var(--shadow-color)}
-.cat-sticky .catalog-header{margin-bottom:12px;transition:margin .25s ease}
-.cat-sticky .catalog-header h1{transition:font-size .25s ease}
-.cat-sticky.is-stuck .catalog-header{margin-bottom:4px}
-.cat-sticky.is-stuck .catalog-header h1{font-size:1.5rem}
-.cat-sticky .sub-announcement,.cat-sticky .live-counter{max-height:140px;overflow:hidden;transition:max-height .28s ease,opacity .2s ease,font-size .25s ease,margin .25s ease}
-.cat-sticky.is-stuck .sub-announcement,.cat-sticky.is-stuck .live-counter{max-height:0;opacity:0;margin-bottom:0}
-.cat-sticky .live-counter{transition:font-size .25s ease,margin .25s ease}
-.cat-sticky.is-stuck .live-counter{font-size:.85rem}
-.cat-sticky .controls-container{margin-bottom:8px}
-.cat-sticky .search-box input{padding-top:11px;padding-bottom:11px}
 /* ظهور الكروت واحدة ورا التانية وانت بتنزل */
 .catalog-item{transition:opacity .45s ease,transform .5s cubic-bezier(.25,1,.5,1),box-shadow .5s ease}
 .catalog-item:not(.revealed){opacity:0;transform:translateY(16px)}
@@ -205,7 +193,6 @@ body.ps4-detail-open .to-top{bottom:22px}
 @media (prefers-reduced-motion: reduce){
  .catalog-item,.catalog-item:not(.revealed){opacity:1!important;transform:none!important;transition:none!important}
  .catalog-item:hover .image-wrapper img,.catalog-item:focus-within .image-wrapper img{transform:none}
- .cat-sticky,.cat-sticky *{transition:none!important}
  .to-top{transition:none}
 }
 </style>
@@ -290,7 +277,6 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         </button>
     </div>
     
-    <div class="cat-sticky" id="catSticky">
     <header class="catalog-header">
         <h1>اختار العابك من الكتالوج وانقلها على جهازك</h1>
     </header>
@@ -305,7 +291,6 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             <input type="text" id="searchInput" placeholder="ابحث عن اسم المنتج...">
         </div>
         <button type="button" class="request-open" id="requestOpen" aria-controls="requestPanel" aria-expanded="false">➕ اطلب لعبة</button>
-    </div>
     </div>
 
     <!-- Compact side drawer for saved and recently viewed games. -->
@@ -754,18 +739,9 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
  nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendBtn.click();}});
 })();
 
-/* ===== تحسينات الشكل: هيدر لازق + كروت تظهر وانت بتنزل + زر فوق ===== */
+/* ===== تحسينات الشكل: كروت تظهر وانت بتنزل + زر فوق ===== */
 (()=>{
  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
- // هيدر لازق بيصغر شوية (تغيير شكله بس، من غير أي تأثير على مكان التمرير)
- const bar = document.getElementById('catSticky');
- if (bar) {
-   let stuck = false, ticking = false;
-   const update = () => { ticking = false; const s = window.scrollY > 110; if (s !== stuck) { stuck = s; bar.classList.toggle('is-stuck', s); } };
-   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-   update();
- }
 
  // زر فوق
  const top = document.getElementById('toTop');
