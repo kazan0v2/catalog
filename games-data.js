@@ -777,5 +777,23 @@ const GAMES = [
     "players": "1",
     "size": "60GB",
     "online": "بدون نت"
+  },
+  {
+    "id": 38,
+    "title": "God of War Ragnarök",
+    "cover": "assets/covers/cover-38.jpg",
+    "badge": "مترجمة",
+    "description": "كمّل رحلة كريتوس وابنه أتريوس في عالم الأساطير الإسكندنافية وسط معارك ضخمة وزعماء أسطوريين. لعبة أكشن ومغامرات بقصة قوية وجرافيك مبهر، وفيها مطاردات وتحديات كتير لحد نهاية الراجناروك.",
+    "videos": [
+      "https://www.youtube.com/watch?v=g1wr0DfV73E"
+    ],
+    "images": [],
+    "highlights": [
+      "جديدة"
+    ],
+    "genre": "أكشن – مغامرات – أساطير إسكندنافية",
+    "players": "1",
+    "size": "107GB",
+    "online": "بدون نت"
   }
 ];
