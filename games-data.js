@@ -7,7 +7,7 @@ const GAMES = [
     "badge": "مترجمة",
     "description": "لعبة مغامرات وعالم مفتوح، بتعيش فيها قصة محارب ساموراي بيدافع عن جزيرته ضد الغزو. فيها قتال بالسيوف واستكشاف وعالم جميل",
     "videos": [
-      "https://youtu.be/MamonBeCaAQ?si=MgeFfwONMRlnX7zR"
+      "https://www.youtube.com/watch?v=0HTfLqHoTmg"
     ],
     "images": [
       "https://e.top4top.io/p_3937ub8zl1.jpg",
@@ -515,7 +515,7 @@ const GAMES = [
     "cover": "assets/covers/cover-24.jpg",
     "description": "مغامرة بقاء وعالم مفتوح بعد انتشار وباء حوّل أعداد ضخمة من البشر لمخلوقات خطيرة. هتلعب بشخصية راكب موتوسيكل بيحاول ينجو وسط عالم قاسي، وتواجه جحافل من المصابين، وتستكشف الأماكن المهجورة وتطور أسلحتك وموتوسيكلِك.",
     "videos": [
-      "https://youtu.be/D3_EFHlDBFg?si=oiHe8XRpmTBoE9ek"
+      "https://www.youtube.com/watch?v=6jXCLPB-EYY"
     ],
     "images": [
       "https://h.top4top.io/p_3937m4yd41.jpg",
@@ -575,7 +575,7 @@ const GAMES = [
     "cover": "assets/covers/cover-27.jpg",
     "description": "انطلق في مغامرة ممتعة مع وودي وباز وشخصيات توي ستوري المحبوبة. استكشف الأماكن المختلفة، وحل الألغاز، واجمع العناصر، وعيش أجواء الفيلم في لعبة خفيفة ومسلية مناسبة للأطفال ومحبي عالم ديزني وبيكسار.",
     "videos": [
-      "https://youtu.be/6h1vOAXufAI?si=XqeBlur2iF5OqwgX"
+      "https://www.youtube.com/watch?v=tOXtX605qIc"
     ],
     "images": [
       "https://a.top4top.io/p_3937f62yn1.jpg",
@@ -818,7 +818,9 @@ const GAMES = [
     "title": "Tina's Toy Factory",
     "cover": "assets/covers/cover-40.jpg",
     "description": "لعبة ألغاز من نوع مطابقة الثلاث قطع، بتفك صناديق وتجمع أجزاء اللعب وتكوّن منها ألعاب كاملة. فيها أدوات مساعدة زي الفرشاة وخلط اللوح والونش، وتقدر تلعبها لوحدك أو مع حد على نفس الجهاز.",
-    "videos": [],
+    "videos": [
+      "https://www.youtube.com/watch?v=XfPE8S3ppSM"
+    ],
     "images": [],
     "highlights": [
       "جديدة"
