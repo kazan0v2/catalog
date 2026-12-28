@@ -175,7 +175,40 @@ body.ps4-detail-open .ps4-extra-panel{display:none!important}
 body.ps4-detail-open .ps4-library-launch{display:none!important}
 body.ps4-detail-open .ps4-library-drawer,body.ps4-detail-open .ps4-library-shade{display:none!important}
 @media(max-width:650px){.ps4-library-launch{top:42%;padding:9px 7px}.ps4-library-drawer{width:min(355px,94vw)}.ps4-library-top{padding-top:24px}}
-    </style>
+    
+/* ===== تحسينات شكل: هيدر لازق + ظهور ناعم للكروت + زر فوق + زوم الصورة ===== */
+.cat-sticky{position:sticky;top:0;z-index:900;background:var(--bg-color);padding:4px 0 2px;transition:box-shadow .25s ease,background-color .3s ease}
+.cat-sticky.is-stuck{box-shadow:0 10px 22px var(--shadow-color)}
+.cat-sticky .catalog-header{margin-bottom:12px;transition:margin .25s ease}
+.cat-sticky .catalog-header h1{transition:font-size .25s ease}
+.cat-sticky.is-stuck .catalog-header{margin-bottom:4px}
+.cat-sticky.is-stuck .catalog-header h1{font-size:1.5rem}
+.cat-sticky .sub-announcement{transition:font-size .25s ease,margin .25s ease}
+.cat-sticky.is-stuck .sub-announcement{font-size:.8rem;margin-bottom:4px}
+.cat-sticky .live-counter{transition:font-size .25s ease,margin .25s ease}
+.cat-sticky.is-stuck .live-counter{font-size:.85rem;margin-bottom:8px}
+.cat-sticky .controls-container{margin-bottom:8px}
+.cat-sticky .search-box input{padding-top:11px;padding-bottom:11px}
+/* ظهور الكروت واحدة ورا التانية وانت بتنزل */
+.catalog-item{transition:opacity .45s ease,transform .5s cubic-bezier(.25,1,.5,1),box-shadow .5s ease}
+.catalog-item:not(.revealed){opacity:0;transform:translateY(16px)}
+/* زوم هادي 3% للصورة */
+.catalog-item .image-wrapper img{transform-origin:center center}
+.catalog-item:hover .image-wrapper img,.catalog-item:focus-within .image-wrapper img{transform:scale(1.03)}
+/* علامة مترجمة أوضح */
+.game-badge{font-size:.95rem;padding:7px 13px;border:1px solid #ffffff5c;letter-spacing:.2px;box-shadow:0 10px 24px rgba(217,4,41,.45)}
+.game-badge::before{content:'🌐 ';font-size:.95em}
+/* زر فوق */
+.to-top{position:fixed;right:18px;bottom:22px;z-index:950;width:46px;height:46px;border-radius:50%;border:1px solid var(--input-border);background:var(--card-bg);color:var(--text-color);font-size:1.35rem;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px var(--shadow-color);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+body.ps4-detail-open .to-top{bottom:22px}
+@media (prefers-reduced-motion: reduce){
+ .catalog-item,.catalog-item:not(.revealed){opacity:1!important;transform:none!important;transition:none!important}
+ .catalog-item:hover .image-wrapper img,.catalog-item:focus-within .image-wrapper img{transform:none}
+ .cat-sticky,.cat-sticky *{transition:none!important}
+ .to-top{transition:none}
+}
+</style>
 <style>
 /* Detail screen is inside this document. No iframe or second toolbar. */
 #ps4InlineDetails{display:none;max-width:1040px;margin:0 auto;padding:28px 18px 60px;font-family:Cairo,sans-serif;color:var(--text-color)}
@@ -257,6 +290,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         </button>
     </div>
     
+    <div class="cat-sticky" id="catSticky">
     <header class="catalog-header">
         <h1>اختار العابك من الكتالوج وانقلها على جهازك</h1>
     </header>
@@ -271,6 +305,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             <input type="text" id="searchInput" placeholder="ابحث عن اسم المنتج...">
         </div>
         <button type="button" class="request-open" id="requestOpen" aria-controls="requestPanel" aria-expanded="false">➕ اطلب لعبة</button>
+    </div>
     </div>
 
     <!-- Compact side drawer for saved and recently viewed games. -->
@@ -310,7 +345,8 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
     </div>
 
 
-    <script src="games-data.js"></script>
+    <button type="button" class="to-top" id="toTop" aria-label="العودة لأول الصفحة">↑</button>
+<script src="games-data.js"></script>
     <script>
         // ========== الشريط المتحرك ==========
         const messages = [
@@ -716,6 +752,43 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
   window.open('https://wa.me/201022571269?text='+encodeURIComponent(msg),'_blank','noopener');
  });
  nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendBtn.click();}});
+})();
+
+/* ===== تحسينات الشكل: هيدر لازق + كروت تظهر وانت بتنزل + زر فوق ===== */
+(()=>{
+ const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ // هيدر لازق بيصغر شوية (تغيير شكله بس، من غير أي تأثير على مكان التمرير)
+ const bar = document.getElementById('catSticky');
+ if (bar) {
+   let stuck = false, ticking = false;
+   const update = () => { ticking = false; const s = window.scrollY > 110; if (s !== stuck) { stuck = s; bar.classList.toggle('is-stuck', s); } };
+   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+   update();
+ }
+
+ // زر فوق
+ const top = document.getElementById('toTop');
+ if (top) {
+   let shown = false, tick = false;
+   const upd = () => { tick = false; const s = window.scrollY > 500; if (s !== shown) { shown = s; top.classList.toggle('show', s); } };
+   window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+   upd();
+   top.addEventListener('click', () => { try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); } });
+ }
+
+ // الكروت تظهر بهدوء واحدة ورا التانية
+ const grid = document.getElementById('catalogGrid');
+ if (grid) {
+   const cards = [...grid.querySelectorAll('.catalog-item')];
+   if (reduce || !('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('revealed')); }
+   else {
+     const io = new IntersectionObserver(entries => {
+       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('revealed'); io.unobserve(en.target); } });
+     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+     cards.forEach((c, i) => { c.style.transitionDelay = (Math.min(i % 5, 4) * 55) + 'ms'; io.observe(c); });
+   }
+ }
 })();
 </script>
 </body>
