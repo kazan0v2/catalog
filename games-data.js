@@ -14,10 +14,7 @@ const GAMES = [
       "https://b.top4top.io/p_3937wz3bf1.jpg",
       "https://c.top4top.io/p_3937laeew2.jpg",
       "https://d.top4top.io/p_39371orf23.jpg",
-      "https://i.top4top.io/p_3937ce2tb1.jpg",
-      "https://j.top4top.io/p_3937bukel2.jpg",
-      "https://k.top4top.io/p_3937sgh1f3.jpg",
-      "https://l.top4top.io/p_3937tw0ri4.jpg"
+      "https://i.top4top.io/p_3937ce2tb1.jpg"
     ],
     "highlights": [
       "جديدة",
@@ -42,9 +39,7 @@ const GAMES = [
       "https://h.top4top.io/p_3937o744c2.jpg",
       "https://i.top4top.io/p_3937fvsum3.jpg",
       "https://j.top4top.io/p_3937oh37p4.jpg",
-      "https://k.top4top.io/p_3937xgqrz5.jpg",
-      "https://l.top4top.io/p_3937thbxu6.jpg",
-      "https://a.top4top.io/p_3937cwzig7.jpg"
+      "https://k.top4top.io/p_3937xgqrz5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -229,7 +224,9 @@ const GAMES = [
     "videos": [
       "https://youtu.be/q565g_CVfhw?si=3OiAm-Ny_TCIlMNC&t=15"
     ],
-    "images": [],
+    "images": [
+      "assets/shots/11-1.jpg"
+    ],
     "highlights": [
       "الأكثر طلبًا"
     ],
@@ -247,7 +244,9 @@ const GAMES = [
     "videos": [
       "https://youtu.be/Nn3VVL3kKI4?si=n6StcqQM9o-cC8A3&t=16"
     ],
-    "images": [],
+    "images": [
+      "assets/shots/12-1.jpg"
+    ],
     "highlights": [
       "الأكثر طلبًا",
       "مناسبة لشخصين"
@@ -291,10 +290,7 @@ const GAMES = [
       "https://l.top4top.io/p_3937weue94.jpg",
       "https://k.top4top.io/p_3937lr3k13.jpg",
       "https://j.top4top.io/p_3937kf1zv2.jpg",
-      "https://i.top4top.io/p_3937ullas1.jpg",
-      "https://d.top4top.io/p_39377hq1s8.jpg",
-      "https://b.top4top.io/p_3937xkj2j6.jpg",
-      "https://c.top4top.io/p_393730pd17.jpg"
+      "https://i.top4top.io/p_3937ullas1.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا"
@@ -387,8 +383,7 @@ const GAMES = [
       "https://j.top4top.io/p_3937pm8x32.jpg",
       "https://k.top4top.io/p_3937ru8lq3.jpg",
       "https://l.top4top.io/p_3937ar6zj4.jpg",
-      "https://a.top4top.io/p_3937afc2z5.jpg",
-      "https://b.top4top.io/p_39370h8cv6.jpg"
+      "https://a.top4top.io/p_3937afc2z5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -433,9 +428,7 @@ const GAMES = [
       "https://h.top4top.io/p_3937z0d202.jpg",
       "https://i.top4top.io/p_39374hr123.jpg",
       "https://j.top4top.io/p_3937uhflw4.jpg",
-      "https://k.top4top.io/p_3937000mi5.jpg",
-      "https://a.top4top.io/p_3937a0dzr7.jpg",
-      "https://b.top4top.io/p_3937qlu2p8.jpg"
+      "https://k.top4top.io/p_3937000mi5.jpg"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -458,8 +451,7 @@ const GAMES = [
       "https://a.top4top.io/p_393741p442.jpg",
       "https://b.top4top.io/p_3937elg2m3.jpg",
       "https://c.top4top.io/p_3937268to4.jpg",
-      "https://d.top4top.io/p_3937pss575.jpg",
-      "https://e.top4top.io/p_3937ph6te6.jpg"
+      "https://d.top4top.io/p_3937pss575.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -766,9 +758,7 @@ const GAMES = [
       "https://l.top4top.io/p_39619uwpg4.jpg",
       "https://b.top4top.io/p_3961bg65p6.jpg",
       "https://d.top4top.io/p_39618zci18.jpg",
-      "https://b.top4top.io/p_39612dxw44.jpg",
-      "https://l.top4top.io/p_3961nht092.jpg",
-      "https://f.top4top.io/p_39613ksuu1.jpg"
+      "https://b.top4top.io/p_39612dxw44.jpg"
     ],
     "highlights": [
       "جديدة"
@@ -787,7 +777,13 @@ const GAMES = [
     "videos": [
       "https://www.youtube.com/watch?v=g1wr0DfV73E"
     ],
-    "images": [],
+    "images": [
+      "assets/shots/38-1.jpg",
+      "assets/shots/38-2.jpg",
+      "assets/shots/38-3.jpg",
+      "assets/shots/38-4.jpg",
+      "assets/shots/38-5.jpg"
+    ],
     "highlights": [
       "جديدة"
     ],
@@ -804,7 +800,13 @@ const GAMES = [
     "videos": [
       "https://www.youtube.com/watch?v=yBDLMzwMAdc"
     ],
-    "images": [],
+    "images": [
+      "assets/shots/39-1.jpg",
+      "assets/shots/39-2.jpg",
+      "assets/shots/39-3.jpg",
+      "assets/shots/39-4.jpg",
+      "assets/shots/39-5.jpg"
+    ],
     "highlights": [
       "جديدة"
     ],
@@ -821,7 +823,13 @@ const GAMES = [
     "videos": [
       "https://www.youtube.com/watch?v=XfPE8S3ppSM"
     ],
-    "images": [],
+    "images": [
+      "assets/shots/40-1.jpg",
+      "assets/shots/40-2.jpg",
+      "assets/shots/40-3.jpg",
+      "assets/shots/40-4.jpg",
+      "assets/shots/40-5.jpg"
+    ],
     "highlights": [
       "جديدة"
     ],
