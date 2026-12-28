@@ -32,7 +32,8 @@ css.textContent='.music-toggle{font-family:Cairo,sans-serif;display:inline-flex;
 document.head.append(css);
 const btn=document.createElement('button');btn.type='button';btn.className='music-toggle';
 btn.setAttribute('aria-label','التحكم في الموسيقى الخلفية');
-function render(){const off=userMuted||pausedForVideo;btn.innerHTML='<span class="music-symbol">'+(off?'🔇':'🎵')+'</span><span>'+(off?'تشغيل الموسيقى':'إيقاف الموسيقى')+'</span>';btn.setAttribute('aria-pressed',String(!off));}
+let lastRender='';
+function render(){const off=userMuted||pausedForVideo;const key=off?'off':'on';if(key===lastRender)return;lastRender=key;btn.innerHTML='<span class="music-symbol">'+(off?'🔇':'🎵')+'</span><span>'+(off?'تشغيل الموسيقى':'إيقاف الموسيقى')+'</span>';btn.setAttribute('aria-pressed',String(!off));}
 function attempt(){
  if(userMuted||pausedForVideo||!audio.paused)return;
  if(pending){tryAgain=true;return;}
