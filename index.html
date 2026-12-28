@@ -331,18 +331,31 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         let isPaused = false;
         let lastTimestamp = null;
         let animationId = null;
+        let needsRestart = false;
         let containerWidth = 0;
         let textWidth = 0;
         let tickerText = document.getElementById('tickerText');
         let tickerContainer = document.getElementById('tickerContainer');
         let dotsContainer = document.getElementById('tickerDots');
 
+        // قياس عرض نص الشريط بدون لمس تخطيط الصفحة.
+        // الطريقة القديمة كانت تضيف span داخل body، وده كان بيغيّر ارتفاع المستند
+        // فالمتصفح كان بيرجّع التمرير لفوق لوحده (البلاغ). القياس هنا على canvas مفيش فيه أي DOM.
+        let measureCtx = null;
         function getTextWidth(text) {
+            const font = window.getComputedStyle(tickerText).font;
+            if (measureCtx === null) {
+                const cv = document.createElement('canvas');
+                measureCtx = (cv.getContext && cv.getContext('2d')) || false;
+            }
+            if (measureCtx && font) {
+                measureCtx.font = font;
+                return Math.ceil(measureCtx.measureText(text).width);
+            }
+            // احتياطي: عنصر ثابت خارج التدفق، لا يضيف ارتفاع ولا يحرّك التمرير.
             const span = document.createElement('span');
-            span.style.visibility = 'hidden';
-            span.style.whiteSpace = 'nowrap';
-            span.style.position = 'absolute';
-            span.style.font = window.getComputedStyle(tickerText).font;
+            span.style.cssText = 'position:fixed;top:-9999px;left:0;visibility:hidden;white-space:nowrap';
+            span.style.font = font;
             span.textContent = text;
             document.body.appendChild(span);
             const width = span.offsetWidth;
@@ -372,6 +385,18 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         }
 
         function animateStep(timestamp) {
+            // الشريط مخفي (مثلاً واحنا جوه تفاصيل لعبة): منلفّش ولا نقيس أي حاجة.
+            if (!tickerContainer.offsetWidth) {
+                lastTimestamp = null;
+                needsRestart = true;
+                animationId = requestAnimationFrame(animateStep);
+                return;
+            }
+            if (needsRestart) {
+                needsRestart = false;
+                startCurrentSlide();
+                return;
+            }
             if (isPaused) {
                 animationId = requestAnimationFrame(animateStep);
                 return;
@@ -606,7 +631,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
   drawer.classList.toggle('open',open);drawer.setAttribute('aria-hidden',String(!open));
   if(open)drawer.removeAttribute('inert');else drawer.setAttribute('inert','');
   shade.hidden=!open;launch.setAttribute('aria-expanded',String(open));
-  if(open){refresh();closeBtn.focus()}else launch.focus();
+  if(open){refresh();closeBtn.focus({preventScroll:true})}else launch.focus({preventScroll:true});
  }
  launch.addEventListener('click',()=>setOpen(!drawer.classList.contains('open')));
  closeBtn.addEventListener('click',()=>setOpen(false));
@@ -676,7 +701,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
   if(o)panel.removeAttribute('inert');else panel.setAttribute('inert','');
   shade.hidden=!o;
   openBtn.setAttribute('aria-expanded',String(o));
-  if(o){err.hidden=true;setTimeout(()=>nameInput.focus(),80);}
+  if(o){err.hidden=true;setTimeout(()=>nameInput.focus({preventScroll:true}),80);}
  };
  openBtn.addEventListener('click',()=>setOpen(true));
  closeBtn.addEventListener('click',()=>setOpen(false));
@@ -684,7 +709,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))setOpen(false)});
  sendBtn.addEventListener('click',()=>{
   const name=nameInput.value.trim();
-  if(!name){err.hidden=false;nameInput.focus();return;}
+  if(!name){err.hidden=false;nameInput.focus({preventScroll:true});return;}
   err.hidden=true;
   const notes=notesInput.value.trim();
   const msg='طلب لعبة: '+name+(notes?'\n'+notes:'');
