@@ -594,7 +594,9 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             hint.textContent = 'اضغط على الصورة لعرض التفاصيل ←';
             const phone = document.createElement('a');
             phone.className = 'item-phone';
-            phone.href = 'tel:01022571269';
+            phone.href = 'https://wa.me/201022571269';
+            phone.target = '_blank';
+            phone.rel = 'noopener';
             phone.textContent = '📞 01022571269';
             content.append(title, hint, phone);
             card.append(wrapper, content);
