@@ -20,8 +20,104 @@
     <meta name="twitter:image" content="https://kazan0v2.github.io/catalog/assets/og-cover.jpg" />
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#007bff" />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('assets/fonts/cairo-arabic.woff2') format('woff2');
+            unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('assets/fonts/cairo-latin-ext.woff2') format('woff2');
+            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('assets/fonts/cairo-latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url('assets/fonts/cairo-arabic.woff2') format('woff2');
+            unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url('assets/fonts/cairo-latin-ext.woff2') format('woff2');
+            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url('assets/fonts/cairo-latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('assets/fonts/cairo-arabic.woff2') format('woff2');
+            unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('assets/fonts/cairo-latin-ext.woff2') format('woff2');
+            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('assets/fonts/cairo-latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 900;
+            font-display: swap;
+            src: url('assets/fonts/cairo-arabic.woff2') format('woff2');
+            unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 900;
+            font-display: swap;
+            src: url('assets/fonts/cairo-latin-ext.woff2') format('woff2');
+            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            font-style: normal;
+            font-weight: 900;
+            font-display: swap;
+            src: url('assets/fonts/cairo-latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
         :root {
             --bg-color: #f6f1e7;
             --card-bg: #ffffff;
@@ -427,7 +523,947 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 
 
     <button type="button" class="to-top" id="toTop" aria-label="العودة لأول الصفحة">↑</button>
-<script src="games-data.js"></script>
+        <script>
+/* بيانات الألعاب مدمجة هنا بدل ملف منفصل لتسريع بناء الكروت */
+// بيانات ألعاب PS4 - تم التحديث من لوحة إدارة الألعاب
+const GAMES = [
+  {
+    "id": 1,
+    "title": "Ghost of Tsushima Director's Cut",
+    "cover": "assets/covers/c1.webp",
+    "badge": "مترجمة",
+    "description": "لعبة مغامرات وعالم مفتوح، بتعيش فيها قصة محارب ساموراي بيدافع عن جزيرته ضد الغزو. فيها قتال بالسيوف واستكشاف وعالم جميل",
+    "videos": [
+      "https://www.youtube.com/watch?v=0HTfLqHoTmg"
+    ],
+    "images": [
+      "assets/screens/g1-1.webp",
+      "assets/screens/g1-2.webp",
+      "assets/screens/g1-3.webp",
+      "assets/screens/g1-4.webp",
+      "assets/screens/g1-5.webp"
+    ],
+    "highlights": [
+      "جديدة",
+      "مميزة"
+    ],
+    "genre": "أكشن – مغامرات – عالم مفتوح – ساموراي",
+    "players": "1",
+    "size": "49GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 2,
+    "title": "It Takes Two",
+    "cover": "assets/covers/c2.webp",
+    "badge": "مترجمة",
+    "description": "مغامرة تعاونية ممتعة لشخصين، بتلعب فيها بشخصيتين لازم يساعدوا بعض عشان يتجاوزوا التحديات ويحلوا الألغاز. كل مرحلة فيها أفكار جديدة ومواقف مضحكة ومفاجآت، ودي من أجمل الألعاب اللي ممكن تلعبها مع صاحبك أو حد من عيلتك.",
+    "videos": [
+      "https://youtu.be/GAWHzGNcTEw?si=UIhh9ornX7GtZu68"
+    ],
+    "images": [
+      "assets/screens/g2-1.webp",
+      "assets/screens/g2-2.webp",
+      "assets/screens/g2-3.webp",
+      "assets/screens/g2-4.webp",
+      "assets/screens/g2-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "مغامرات – ألغاز – تعاونية لشخصين",
+    "players": "2",
+    "size": "32GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 3,
+    "title": "Need.for.Speed",
+    "cover": "assets/covers/c3.webp",
+    "description": "لو بتحب السرعة والعربيات، هتعيش أجواء سباقات شوارع مليانة حماس ومطاردات مع الشرطة. اختار عربيتك، وعدّل شكلها وأداءها على مزاجك، ونافس في سباقات بالنهار والليل وسط مدينة مفتوحة مليانة تحديات.",
+    "videos": [
+      "https://youtu.be/YLMAvMZlCMY?si=ay2kgT6mCSSANY6i"
+    ],
+    "images": [
+      "assets/screens/g3-1.webp",
+      "assets/screens/g3-2.webp"
+    ,
+      "assets/screens/s3-3.webp",
+      "assets/screens/s3-4.webp",
+      "assets/screens/s3-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "سباقات – سيارات – عالم مفتوح",
+    "players": "1",
+    "size": "13GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 4,
+    "title": "Road Redemption",
+    "cover": "assets/covers/c4.webp",
+    "description": "سباقات موتوسيكلات مليانة أكشن وقتال على الطريق، مش مجرد سباق عادي. هتسابق منافسين شرسين وتستخدم أسلحة مختلفة عشان تتغلب عليهم، وتطوّر شخصيتك وموتوسيكلاتك مع كل تحدي جديد.",
+    "videos": [
+      "https://youtu.be/ZDquuLDnRv4?si=wEQd1cqwVU7sg810"
+    ],
+    "images": [
+      "assets/screens/g4-1.webp",
+      "assets/screens/g4-2.webp"
+    ,
+      "assets/screens/s4-3.webp",
+      "assets/screens/s4-4.webp",
+      "assets/screens/s4-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "سباقات – دراجات نارية – قتال",
+    "players": "1-4",
+    "size": "6GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 5,
+    "title": "Rocket League",
+    "cover": "assets/covers/c5.webp",
+    "description": "تخيل تلعب كورة قدم، لكن بدل اللاعبين فيه عربيات سريعة بتطير وتقفز في الهوا! لعبة رياضية ممتعة بتجمع بين القيادة والمهارة والمنافسة، وتقدر تتحدى أصحابك في ماتشات سريعة مليانة أهداف وحركات مجنونة.",
+    "videos": [
+      "https://youtu.be/NC82dWrFqCE?si=6SnN81ubSCNnT1YJ"
+    ],
+    "images": [
+      "assets/screens/g5-1.webp",
+      "assets/screens/g5-2.webp"
+    ,
+      "assets/screens/s5-3.webp",
+      "assets/screens/s5-4.webp",
+      "assets/screens/s5-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "رياضة – سيارات – كرة قدم – جماعية",
+    "players": "1-4",
+    "size": "32GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 6,
+    "title": "Stray",
+    "cover": "assets/covers/c6.webp",
+    "description": "مغامرة مختلفة بتتحكم فيها في قطة ضايعة وسط مدينة غامضة مليانة روبوتات وأسرار. هتستكشف الشوارع والأسطح، وتحل الألغاز، وتحاول تلاقي طريق الرجوع لعالمك. تجربة هادية ومميزة بقصة جميلة وتفاصيل بصرية رائعة.",
+    "videos": [
+      "https://youtu.be/Rda52S3Jah8?si=SdKkkWmgfJc5nEJ-"
+    ],
+    "images": [
+      "assets/screens/g6-1.webp",
+      "assets/screens/g6-2.webp"
+    ,
+      "assets/screens/s6-3.webp",
+      "assets/screens/s6-4.webp",
+      "assets/screens/s6-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "مغامرات – استكشاف – ألغاز",
+    "players": "1",
+    "size": "7GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 7,
+    "title": "UNCHARTED THE LOST LEGACY",
+    "cover": "assets/covers/c7.webp",
+    "description": "مغامرة سينمائية مليانة أكشن واستكشاف، بتسافر فيها وسط آثار ومعابد قديمة بحثًا عن كنز أسطوري. هتواجه أعداء، وتحل ألغاز، وتدخل مطاردات ومواقف خطيرة، وسط مناظر طبيعية رائعة وأحداث مشوقة من البداية للنهاية.",
+    "videos": [
+      "https://youtu.be/i8qzBkHjk_0?si=YUjv7EfmF3xcRYL2"
+    ],
+    "images": [
+      "assets/screens/g7-1.webp",
+      "assets/screens/g7-2.webp"
+    ,
+      "assets/screens/s7-3.webp",
+      "assets/screens/s7-4.webp",
+      "assets/screens/s7-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "أكشن – مغامرات – استكشاف – قصة",
+    "players": "1",
+    "size": "45GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 8,
+    "title": "World.War-Z",
+    "cover": "assets/covers/c8.webp",
+    "description": "استعد لمواجهة جيوش ضخمة من الزومبي في معارك مليانة إثارة وتوتر. اختار أسلحتك وتعاون مع فريقك عشان تنجو من الهجمات وتكمل المهمات في أماكن مختلفة حول العالم. لعبة أكشن سريعة لمحبي الزومبي والتحديات الجماعية.",
+    "videos": [
+      "https://youtu.be/d3ciw_v7MF0?si=HhVKbfQLmCJMB0pu"
+    ],
+    "images": [
+      "assets/screens/g8-1.webp",
+      "assets/screens/g8-2.webp"
+    ,
+      "assets/screens/s8-3.webp",
+      "assets/screens/s8-4.webp",
+      "assets/screens/s8-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "أكشن – تصويب – زومبي – تعاونية",
+    "players": "1",
+    "size": "45GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 9,
+    "title": "wwe 25",
+    "cover": "assets/covers/c9.webp",
+    "badge": "مترجمة",
+    "description": "ادخل عالم المصارعة الحرة وعيش أجواء WWE مع مجموعة كبيرة من النجوم والمصارعين. نفّذ الضربات والحركات القاضية، ونافس على البطولات، والعب ضد أصحابك في مواجهات مليانة حماس ومتعة داخل الحلبة.",
+    "videos": [
+      "https://youtu.be/vvx8Vj2hk0k?si=h-vDrAJiLDgW23aS"
+    ],
+    "images": [
+      "assets/screens/g9-1.webp",
+      "assets/screens/g9-2.webp"
+    ,
+      "assets/screens/s9-3.webp",
+      "assets/screens/s9-4.webp",
+      "assets/screens/s9-5.webp"
+    ],
+    "highlights": [
+      "مناسبة لشخصين"
+    ],
+    "genre": "مصارعة – رياضة – قتال",
+    "players": "1-4",
+    "size": "50GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 10,
+    "title": "بيس 19",
+    "cover": "assets/covers/c10.webp",
+    "badge": "مترجمة",
+    "description": "عيش متعة كرة القدم بأسلوب لعب سلس وحركات واقعية للاعبين، وادخل مباريات مليانة منافسة وحماس. اختار فريقك المفضل، وحط خطتك، واستمتع بالتمريرات والتسديدات والمراوغات في تجربة كروية مناسبة لجلسات اللعب مع أصحابك.",
+    "videos": [
+      "https://youtu.be/ZJ6jM9GNK2w?si=pX3yoEW63RRvxuTd"
+    ],
+    "images": [
+      "assets/screens/g10-1.webp",
+      "assets/screens/g10-2.webp"
+    ,
+      "assets/screens/s10-3.webp",
+      "assets/screens/s10-4.webp",
+      "assets/screens/s10-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "كرة قدم – رياضة",
+    "players": "1-4",
+    "size": "28GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 11,
+    "title": "بيس 26",
+    "cover": "assets/covers/c11.webp",
+    "badge": "مترجمة",
+    "description": "استمتع بأجواء كرة القدم في نسخة بيس 2026 الموجودة بالكتالوج، وخوض مباريات قوية مع أصحابك. اختار فريقك، وظبط تشكيلتك، ونافس في ماتشات مليانة مهارات وأهداف وحماس لحد آخر دقيقة.",
+    "videos": [
+      "https://youtu.be/q565g_CVfhw?si=3OiAm-Ny_TCIlMNC&t=15"
+    ],
+    "images": [
+      "assets/shots/p11-1.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا"
+    ],
+    "genre": "كرة قدم – رياضة",
+    "players": "1-4",
+    "size": "77GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 12,
+    "title": "بيس 27",
+    "cover": "assets/covers/c12.webp",
+    "badge": "مترجمة",
+    "description": "منافسة كروية وحماس مستمر مع نسخة بيس 2027 الموجودة بالكتالوج. اختار فريقك المفضل، وجهّز خطتك، وادخل تحديات ومباريات ضد أصحابك عشان تثبت مين الأفضل في الملعب.",
+    "videos": [
+      "https://youtu.be/Nn3VVL3kKI4?si=n6StcqQM9o-cC8A3&t=16"
+    ],
+    "images": [
+      "assets/shots/p12-1.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "كرة قدم – رياضة",
+    "players": "1-4",
+    "size": "51GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 13,
+    "title": "تكن",
+    "cover": "assets/covers/c13.webp",
+    "badge": "مترجمة",
+    "description": "لعبة قتال ومواجهات مباشرة بتجمع شخصيات متنوعة، وكل شخصية ليها أسلوبها الخاص وحركاتها القوية. اتعلم الكومبوهات، ونفّذ الضربات المميزة، وتحدى أصحابك في جولات مليانة سرعة وتركيز وتنافس.",
+    "videos": [
+      "https://youtu.be/1V-_q3SKh5w?si=QGJx26FOK_OKMWDd"
+    ],
+    "images": [
+      "assets/screens/g13-1.webp",
+      "assets/screens/g13-2.webp"
+    ,
+      "assets/screens/s13-3.webp",
+      "assets/screens/s13-4.webp",
+      "assets/screens/s13-5.webp"
+    ],
+    "highlights": [
+      "مناسبة لشخصين"
+    ],
+    "genre": "قتال – فنون قتالية",
+    "players": "1-2",
+    "size": "60GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 14,
+    "title": "جاتا",
+    "cover": "assets/covers/c14.webp",
+    "description": "ادخل عالم مفتوح ضخم مليان مغامرات ومهمات ومطاردات بالعربيات. عيش قصص ثلاث شخصيات مختلفة، واستكشف مدينة لوس سانتوس، وجرّب القيادة والأكشن والأنشطة المتنوعة في واحدة من أشهر ألعاب العالم المفتوح.",
+    "videos": [
+      "https://youtu.be/hBvMSP7cI-Q?si=KzBChjP0p1IH38NZ"
+    ],
+    "images": [
+      "assets/screens/g14-1.webp",
+      "assets/screens/g14-2.webp",
+      "assets/screens/g14-3.webp",
+      "assets/screens/g14-4.webp",
+      "assets/screens/g14-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا"
+    ],
+    "genre": "أكشن – عالم مفتوح – سيارات – جريمة",
+    "players": "1",
+    "size": "42GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 15,
+    "title": "سبايدر مان",
+    "cover": "assets/covers/c15.webp",
+    "badge": "مترجمة",
+    "description": "عيش تجربة سبايدر مان الحقيقية وانت بتتأرجح بين ناطحات السحاب في نيويورك. واجه المجرمين والأشرار، واستخدم قدراتك الخارقة في القتال والتنقل، واستمتع بقصة مشوقة وعالم مفتوح مليان مهمات وتحديات.",
+    "videos": [
+      "https://youtu.be/oZXyrAfuHOo?si=MEjW4o6AjPDW2l3r"
+    ],
+    "images": [
+      "assets/screens/g15-1.webp",
+      "assets/screens/g15-2.webp",
+      "assets/screens/g15-3.webp",
+      "assets/screens/g15-4.webp"
+    ,
+      "assets/screens/s15-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا"
+    ],
+    "genre": "أكشن – مغامرات – عالم مفتوح – أبطال خارقون",
+    "players": "1",
+    "size": "39GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 16,
+    "title": "فيفا 26",
+    "cover": "assets/covers/c16.webp",
+    "badge": "مترجمة",
+    "description": "استمتع بمنافسات كرة القدم مع نسخة فيفا 26 الموجودة بالكتالوج. اختار فريقك المفضل، ونظّم تشكيلتك، وادخل مباريات ضد أصحابك مليانة تسديدات ومراوغات وأهداف، وعيش أجواء المنافسة لحد صافرة النهاية.",
+    "videos": [
+      "https://youtu.be/F2Q4xrASt94?si=LQ4N33iww02v7owL"
+    ],
+    "images": [
+      "assets/screens/g16-1.webp",
+      "assets/screens/g16-2.webp",
+      "assets/screens/g16-3.webp",
+      "assets/screens/g16-4.webp"
+    ,
+      "assets/screens/s16-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "كرة قدم – رياضة",
+    "players": "1-4",
+    "size": "75GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 17,
+    "title": "فيفا 27",
+    "cover": "assets/covers/c17.webp",
+    "badge": "مترجمة",
+    "description": "لو بتحب التحدي الكروي، استمتع بنسخة فيفا 27 الموجودة بالكتالوج. العب بفريقك المفضل، وجرّب الخطط المختلفة، وتحدى أصحابك في مباريات حماسية تحدد فيها مين ملك الملعب.",
+    "videos": [
+      "https://youtu.be/zEcmpr1Ssr8?si=lXqQGp6HeJknlnns"
+    ],
+    "images": [
+      "assets/screens/g17-1.webp",
+      "assets/screens/g17-2.webp"
+    ,
+      "assets/screens/s17-3.webp",
+      "assets/screens/s17-4.webp",
+      "assets/screens/s17-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "كرة قدم – رياضة",
+    "players": "1-4",
+    "size": "64GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 18,
+    "title": "كراش",
+    "cover": "assets/covers/c18.webp",
+    "badge": "مترجمة",
+    "description": "مغامرات مليانة جري وقفز وتحديات مع شخصية كراش المحبوبة. عدّي العقبات، واجمع المكافآت، وواجه الأعداء في مراحل ملونة وممتعة، لكن خلي بالك لأن كل مرحلة محتاجة سرعة وتركيز وتوقيت مضبوط.",
+    "videos": [
+      "https://youtu.be/dr2BCMRk_xc?si=rQ1C19Ap7uFsAwwc"
+    ],
+    "images": [
+      "assets/screens/g18-1.webp",
+      "assets/screens/g18-2.webp",
+      "assets/screens/g18-3.webp",
+      "assets/screens/g18-4.webp",
+      "assets/screens/g18-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "منصات – مغامرات – تحديات",
+    "players": "1-4",
+    "size": "14GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 19,
+    "title": "كولف ديوتي بلاك اوبس 3",
+    "cover": "assets/covers/c19.webp",
+    "description": "ادخل معارك مستقبلية مليانة أكشن وأسلحة متطورة ومواجهات نارية. خوض مهمات قتالية مشوقة، وواجه الأعداء باستخدام قدرات وتقنيات مختلفة، واستمتع بأجواء الحرب السريعة اللي بتحتاج تركيز ورد فعل قوي.",
+    "videos": [
+      "https://youtu.be/qAUYNIDEJ6o?si=0gviHoknkT0Puyh2"
+    ],
+    "images": [
+      "assets/screens/g19-1.webp",
+      "assets/screens/g19-2.webp"
+    ,
+      "assets/screens/s19-3.webp",
+      "assets/screens/s19-4.webp",
+      "assets/screens/s19-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "تصويب – أكشن – حرب – زومبي",
+    "players": "1-4",
+    "size": "42GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 20,
+    "title": "كولف ديوتي بلاك اوبس 4",
+    "cover": "assets/covers/c20.webp",
+    "description": "تجربة تصويب مليانة معارك سريعة ومنافسات قوية، مع شخصيات وأسلحة وأساليب قتال متنوعة. ادخل مواجهات جماعية، وجرّب طور الزومبي، واختبر مهاراتك في التصويب والتخطيط وسط أجواء أكشن مستمرة.",
+    "videos": [
+      "https://youtu.be/sH7nfJmPWek?si=8OEfqYJazPgop2A4"
+    ],
+    "images": [
+      "assets/screens/g20-1.webp",
+      "assets/screens/g20-2.webp",
+      "assets/screens/g20-3.webp",
+      "assets/screens/g20-4.webp",
+      "assets/screens/g20-5.webp"
+    ],
+    "highlights": [
+      "مناسبة لشخصين"
+    ],
+    "genre": "تصويب – أكشن – جماعية – زومبي",
+    "players": "1-4",
+    "size": "88GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 21,
+    "title": "مورتال كومبات",
+    "cover": "assets/covers/c21.webp",
+    "description": "استعد لمواجهات قتالية قوية بين شخصيات أسطورية، كل واحدة ليها قدرات وحركات خاصة. نفّذ الكومبوهات والضربات القاضية، وتحدى أصحابك في جولات مليانة إثارة، واثبت مين الأقوى في ساحة القتال.",
+    "videos": [
+      "https://youtu.be/U_-tQDcslk8?si=J3Xbxk8wMCcyLiuu&t=134"
+    ],
+    "images": [
+      "assets/screens/g21-1.webp",
+      "assets/screens/g21-2.webp",
+      "assets/screens/g21-3.webp",
+      "assets/screens/g21-4.webp",
+      "assets/screens/g21-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "قتال – فنون قتالية",
+    "players": "1-2",
+    "size": "42GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 22,
+    "title": "Naruto.Shippuden.Ultimate.Ninja.Storm.4",
+    "cover": "assets/covers/c22.webp",
+    "badge": "مترجمة",
+    "description": "ادخل عالم ناروتو وعيش أشهر المعارك بين شخصيات الأنمي المحبوبة. استخدم تقنيات النينجا والهجمات الخاصة، وواجه خصومك في قتالات سريعة ومليانة مؤثرات بصرية، واستمتع بلحظات مميزة من قصة ناروتو شيبودن.",
+    "videos": [
+      "https://youtu.be/m7VNHLrERZY?si=B8elckuhIiKTegFY&t=311"
+    ],
+    "images": [
+      "assets/screens/g22-1.webp",
+      "assets/screens/g22-2.webp"
+    ,
+      "assets/screens/s22-3.webp",
+      "assets/screens/s22-4.webp",
+      "assets/screens/s22-5.webp"
+    ],
+    "highlights": [
+      "مناسبة لشخصين"
+    ],
+    "genre": "قتال – أنمي – أكشن",
+    "players": "1-2",
+    "size": "32GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 23,
+    "title": "car mechanic simulator",
+    "cover": "assets/covers/c23.webp",
+    "badge": "مترجمة",
+    "description": "لو بتحب العربيات والميكانيكا، اللعبة دي هتخليك تدير ورشتك بنفسك. استقبل العربيات، واكتشف الأعطال، وفكّ وركّب قطع الغيار، وصلّح المحركات، وطوّر ورشتك مع كل شغلانة جديدة في تجربة محاكاة مليانة تفاصيل.",
+    "videos": [
+      "https://youtu.be/LCTF8wKWFSU?si=9f6LUsxrBp4ZBQUi"
+    ],
+    "images": [
+      "assets/screens/g23-1.webp",
+      "assets/screens/g23-2.webp"
+    ,
+      "assets/screens/s23-3.webp",
+      "assets/screens/s23-4.webp",
+      "assets/screens/s23-5.webp"
+    ],
+    "genre": "محاكاة – سيارات – ميكانيكا",
+    "players": "1",
+    "size": "9GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 24,
+    "title": "Dynamic Days Gone",
+    "cover": "assets/covers/c24.webp",
+    "description": "مغامرة بقاء وعالم مفتوح بعد انتشار وباء حوّل أعداد ضخمة من البشر لمخلوقات خطيرة. هتلعب بشخصية راكب موتوسيكل بيحاول ينجو وسط عالم قاسي، وتواجه جحافل من المصابين، وتستكشف الأماكن المهجورة وتطور أسلحتك وموتوسيكلِك.",
+    "videos": [
+      "https://www.youtube.com/watch?v=6jXCLPB-EYY"
+    ],
+    "images": [
+      "assets/screens/g24-1.webp",
+      "assets/screens/g24-2.webp",
+      "assets/screens/g24-3.webp",
+      "assets/screens/g24-4.webp",
+      "assets/screens/g24-5.webp"
+    ],
+    "genre": "أكشن – بقاء – زومبي – عالم مفتوح",
+    "players": "1",
+    "size": "36GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 25,
+    "title": "Red.Dead.Redemption 1",
+    "cover": "assets/covers/c25.webp",
+    "description": "عيش حياة الغرب الأمريكي القديم في مغامرة مليانة مطاردات ومعارك بالمسدسات وركوب الخيل. هتدخل قصة جون مارستون، الخارج عن القانون سابقًا، وتتنقل بين المدن والصحاري وتواجه عصابات خطيرة في عالم مفتوح مليان أحداث.",
+    "videos": [
+      "https://youtu.be/jbi2Hqmcyq8?si=_ApXneZHg5g20uDJ"
+    ],
+    "images": [
+      "assets/screens/g25-1.webp",
+      "assets/screens/g25-2.webp"
+    ,
+      "assets/screens/s25-3.webp",
+      "assets/screens/s25-4.webp",
+      "assets/screens/s25-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "أكشن – مغامرات – عالم مفتوح – غرب أمريكي",
+    "players": "1",
+    "size": "10GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 26,
+    "title": "Red.Dead.Redemption 2",
+    "cover": "assets/covers/c26.webp",
+    "description": "واحدة من أروع تجارب العالم المفتوح، بتعيش فيها حياة آرثر مورجان وسط عصابة في الغرب الأمريكي. استكشف الجبال والغابات والمدن، واركب الخيل، وادخل معارك ومطاردات، واستمتع بقصة قوية وعالم مليان تفاصيل واقعية.",
+    "videos": [
+      "https://youtu.be/ASAJfbLILg8?si=VDvC3TdemMdC2Hqb"
+    ],
+    "images": [
+      "assets/screens/g26-1.webp",
+      "assets/screens/g26-2.webp"
+    ,
+      "assets/screens/s26-3.webp",
+      "assets/screens/s26-4.webp",
+      "assets/screens/s26-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "أكشن – مغامرات – عالم مفتوح – غرب أمريكي",
+    "players": "1",
+    "size": "80GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 27,
+    "title": "toy story 3",
+    "cover": "assets/covers/c27.webp",
+    "description": "انطلق في مغامرة ممتعة مع وودي وباز وشخصيات توي ستوري المحبوبة. استكشف الأماكن المختلفة، وحل الألغاز، واجمع العناصر، وعيش أجواء الفيلم في لعبة خفيفة ومسلية مناسبة للأطفال ومحبي عالم ديزني وبيكسار.",
+    "videos": [
+      "https://www.youtube.com/watch?v=tOXtX605qIc"
+    ],
+    "images": [
+      "assets/screens/g27-1.webp",
+      "assets/screens/g27-2.webp"
+    ,
+      "assets/screens/s27-3.webp",
+      "assets/screens/s27-4.webp",
+      "assets/screens/s27-5.webp"
+    ],
+    "genre": "مغامرات – منصات – عائلية",
+    "players": "1",
+    "size": "1GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 28,
+    "title": "Neighbours Back From Hell",
+    "cover": "assets/covers/c28.webp",
+    "badge": "مترجمة",
+    "description": "لعبة كوميدية بتعتمد على الذكاء والمقالب، وهدفك إنك تعمل مقالب مضحكة لجارك من غير ما يمسكك. استخدم الأدوات الموجودة في البيت، وخطط لتحركاتك، واستخبى في الوقت المناسب عشان تنفذ أكبر عدد من المقالب وتعدّي المراحل.",
+    "videos": [
+      "https://youtu.be/2rAh4SkvOWM?si=c0bFc2BDMGEU1IQt"
+    ],
+    "images": [
+      "assets/screens/g28-1.webp",
+      "assets/screens/g28-2.webp"
+    ,
+      "assets/screens/s28-3.webp",
+      "assets/screens/s28-4.webp",
+      "assets/screens/s28-5.webp"
+    ],
+    "genre": "كوميديا – ألغاز – تخطيط",
+    "players": "1",
+    "size": "2GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 29,
+    "title": "Assassin’s Creed IV - Black Flag",
+    "cover": "assets/covers/c29.webp",
+    "description": "عيش حياة القراصنة في عالم مفتوح وسط البحار والجزر الاستوائية. قُد سفينتك، وادخل معارك بحرية، واستكشف الجزر والكنوز، وخوض مغامرات البطل إدوارد كينواي في واحدة من أجمل تجارب القتال والاستكشاف البحري.",
+    "videos": [
+      "https://youtu.be/wIhHSDt03WM?si=96nhSaj73KmQCfU2"
+    ],
+    "images": [
+      "assets/screens/g29-1.webp",
+      "assets/screens/g29-2.webp"
+    ,
+      "assets/screens/s29-3.webp",
+      "assets/screens/s29-4.webp",
+      "assets/screens/s29-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "أكشن – مغامرات – عالم مفتوح – قراصنة",
+    "players": "1",
+    "size": "7GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 30,
+    "title": "Assassins Creed Mirage",
+    "cover": "assets/covers/c30.webp",
+    "description": "ارجع لأجواء بغداد القديمة في مغامرة مليانة أسرار وتخفي واغتيالات. العب بشخصية باسم، واتنقل فوق أسطح المباني وبين الأسواق والشوارع، ونفّذ مهماتك بذكاء وسرعة، واكتشف قصة مشوقة وسط عالم تاريخي مليان تفاصيل.",
+    "videos": [
+      "https://youtu.be/PPoU4EFeVEI?si=_r0Qw59zEVe4AwSN",
+      "https://youtu.be/-JprUTktB3M?si=q7UOokLC1K7mgmVx"
+    ],
+    "images": [
+      "assets/screens/g30-1.webp",
+      "assets/screens/g30-2.webp",
+      "assets/screens/g30-3.webp"
+    ,
+      "assets/screens/s30-4.webp",
+      "assets/screens/s30-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "أكشن – مغامرات – تسلل – تاريخي",
+    "players": "1",
+    "size": "40GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 31,
+    "title": "Assassin's Creed Origins",
+    "cover": "assets/covers/c31.webp",
+    "description": "سافر لزمن مصر القديمة وعيش مغامرة وسط الأهرامات والمعابد والصحاري والمدن التاريخية. العب بشخصية بايك، واكتشف أسرار قصة مليانة أحداث، وخوض معارك ضد الأعداء، واستكشف عالم مفتوح ضخم مستوحى من الحضارة المصرية.",
+    "videos": [
+      "https://youtu.be/L8CQnwqFhJ8?si=Hgw8k6V10jc_B3IR"
+    ],
+    "images": [
+      "assets/screens/g31-1.webp",
+      "assets/screens/g31-2.webp"
+    ,
+      "assets/screens/s31-3.webp",
+      "assets/screens/s31-4.webp",
+      "assets/screens/s31-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "أكشن – مغامرات – عالم مفتوح – تاريخي",
+    "players": "1",
+    "size": "40GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 32,
+    "title": "A Way Out",
+    "cover": "assets/covers/c32.webp",
+    "badge": "مترجمة",
+    "description": "مغامرة تعاونية لشخصين بتبدأ بمحاولة هروب جريئة من السجن، وبعدها بتتحول لرحلة مليانة مطاردات وأكشن ومواقف غير متوقعة. كل لاعب بيتحكم في شخصية مختلفة، ولازم تتعاونوا مع بعض عشان تتجاوزوا العقبات وتكملوا القصة للنهاية.",
+    "videos": [
+      "https://youtu.be/-r5fY05t_7g?si=l5yMHW8d6OcaxcAI"
+    ],
+    "images": [
+      "assets/screens/g32-1.webp",
+      "assets/screens/g32-2.webp"
+    ,
+      "assets/screens/s32-3.webp",
+      "assets/screens/s32-4.webp",
+      "assets/screens/s32-5.webp"
+    ],
+    "highlights": [
+      "مناسبة لشخصين"
+    ],
+    "genre": "أكشن – مغامرات – تعاونية لشخصين – قصة",
+    "players": "2",
+    "size": "15GB",
+    "online": "بدون انترنت"
+  },
+  {
+    "id": 33,
+    "title": "Fortnite",
+    "cover": "assets/covers/c33.webp",
+    "description": "ادخل عالم Fortnite وعيش أجواء الباتل رويال المليانة أكشن ومغامرات. انزل ساحة المعركة، واجمع الأسلحة والمعدات، وابنِ دفاعاتك، وواجه المنافسين عشان تكون آخر لاعب صامد. لعبة مليانة تحديات ومفاجآت، تقدر تستمتع فيها بمواجهات حماسية لوحدك أو مع أصحابك.",
+    "videos": [
+      "https://youtu.be/NylPGoNlGvc?si=wJUaBPYWQEf_4NAP"
+    ],
+    "images": [
+      "assets/screens/g33-1.webp",
+      "assets/screens/g33-2.webp"
+    ,
+      "assets/screens/s33-3.webp",
+      "assets/screens/s33-4.webp",
+      "assets/screens/s33-5.webp"
+    ],
+    "highlights": [
+      "مميزة"
+    ],
+    "genre": "باتل رويال – تصويب – بقاء – أونلاين",
+    "players": "1-4",
+    "size": "17GB",
+    "online": "تحتاج نت"
+  },
+  {
+    "id": 34,
+    "title": "Truck Driver",
+    "cover": "assets/covers/c34.webp",
+    "badge": "مترجمة",
+    "description": "عيش تجربة قيادة الشاحنات العملاقة في عالم مليان بالطرق والتحديات! ابدأ مشوارك كسائق شاحنات محترف، واستلم مهام نقل البضائع وتوصيل الشحنات بين أماكن مختلفة، واتعلم إزاي تتحكم في شاحنتك وتتغلب على صعوبات الطريق. طوّر شاحنتك وحسّن أداءها، واكتشف متعة القيادة الواقعية في تجربة محاكاة مناسبة لكل عشاق الشاحنات والسواقة.",
+    "videos": [
+      "https://youtu.be/hXle0PedlCQ?si=QTcVpSYpW0QMSEba"
+    ],
+    "images": [
+      "assets/screens/g34-1.webp",
+      "assets/screens/g34-2.webp"
+    ,
+      "assets/screens/s34-3.webp",
+      "assets/screens/s34-4.webp",
+      "assets/screens/s34-5.webp"
+    ],
+    "highlights": [
+      "جديدة"
+    ],
+    "genre": "محاكاة – قيادة شاحنات – نقل بضائع – عالم مفتوح",
+    "players": "1",
+    "size": "3GB",
+    "online": "بدون نت"
+  },
+  {
+    "id": 35,
+    "title": "naruto x Boruto Ultimate",
+    "cover": "assets/covers/c35.webp",
+    "badge": "مترجمة",
+    "description": "لعبة قتال وأكشن حماسية تجمع بين شخصيات أنمي ناروتو وبوروتو. وتضم أكبر عدد من الشخصيات القابلة للعب في سلسلة Ultimate Ninja STORM، بالإضافة إلى طور قصة مميز يغطي أبرز أحداث قصة ناروتو وساسكي وطور قصة خاص وجديد كلياً لـ بوروتو.",
+    "videos": [
+      "https://youtu.be/b7WhbaDuqkg?si=uBzn5Aft5nnBWJVt"
+    ],
+    "images": [
+      "assets/screens/g35-1.webp",
+      "assets/screens/g35-2.webp",
+      "assets/screens/g35-3.webp",
+      "assets/screens/g35-4.webp"
+    ,
+      "assets/screens/s35-5.webp"
+    ],
+    "highlights": [
+      "الأكثر طلبًا",
+      "مناسبة لشخصين"
+    ],
+    "genre": "أكشن / قتال / مغامرات",
+    "players": "1-2",
+    "size": "33GB",
+    "online": "بدون نت"
+  },
+  {
+    "id": 36,
+    "title": "UNCHARTED_4",
+    "cover": "assets/covers/c36.webp",
+    "badge": "مترجمة",
+    "description": "",
+    "videos": [
+      "https://youtu.be/hh5HV4iic1Y?si=sT6ppU6luINTeFZN"
+    ],
+    "images": [
+      "assets/screens/g36-1.webp",
+      "assets/screens/g36-2.webp",
+      "assets/screens/g36-3.webp",
+      "assets/screens/g36-4.webp",
+      "assets/screens/g36-5.webp"
+    ],
+    "highlights": [
+      "جديدة"
+    ],
+    "genre": "اكشن - مغامرة",
+    "players": "1",
+    "size": "60GB",
+    "online": "بدون نت"
+  },
+  {
+    "id": 38,
+    "title": "God of War Ragnarök",
+    "cover": "assets/covers/c38.webp",
+    "badge": "مترجمة",
+    "description": "كمّل رحلة كريتوس وابنه أتريوس في عالم الأساطير الإسكندنافية وسط معارك ضخمة وزعماء أسطوريين. لعبة أكشن ومغامرات بقصة قوية وجرافيك مبهر، وفيها مطاردات وتحديات كتير لحد نهاية الراجناروك.",
+    "videos": [
+      "https://www.youtube.com/watch?v=g1wr0DfV73E"
+    ],
+    "images": [
+      "assets/shots/p38-1.webp",
+      "assets/shots/p38-2.webp",
+      "assets/shots/p38-3.webp",
+      "assets/shots/p38-4.webp",
+      "assets/shots/p38-5.webp"
+    ],
+    "highlights": [
+      "جديدة"
+    ],
+    "genre": "أكشن – مغامرات – أساطير إسكندنافية",
+    "players": "1",
+    "size": "107GB",
+    "online": "بدون نت"
+  },
+  {
+    "id": 39,
+    "title": "Blur",
+    "cover": "assets/covers/c39.webp",
+    "description": "لعبة سباق سيارات بأسلوب أركيد، بتجمع سرعة العربيات مع أسلحة وقدرات خاصة بتستخدمها ضد المنافسين. سباقات سريعة في شوارع مدن حقيقية، وأكثر من ٥٠ عربية، وتقدر تلعب مع أصحابك على نفس الجهاز بأربع لاعبين.",
+    "videos": [
+      "https://www.youtube.com/watch?v=yBDLMzwMAdc"
+    ],
+    "images": [
+      "assets/shots/p39-1.webp",
+      "assets/shots/p39-2.webp",
+      "assets/shots/p39-3.webp",
+      "assets/shots/p39-4.webp",
+      "assets/shots/p39-5.webp"
+    ],
+    "highlights": [
+      "جديدة"
+    ],
+    "genre": "سباق – سيارات – أركيد",
+    "players": "1 - 4",
+    "online": "بدون نت",
+    "size": "6GB"
+  },
+  {
+    "id": 40,
+    "title": "Tina's Toy Factory",
+    "cover": "assets/covers/c40.webp",
+    "description": "لعبة ألغاز من نوع مطابقة الثلاث قطع، بتفك صناديق وتجمع أجزاء اللعب وتكوّن منها ألعاب كاملة. فيها أدوات مساعدة زي الفرشاة وخلط اللوح والونش، وتقدر تلعبها لوحدك أو مع حد على نفس الجهاز.",
+    "videos": [
+      "https://www.youtube.com/watch?v=XfPE8S3ppSM"
+    ],
+    "images": [
+      "assets/shots/p40-1.webp",
+      "assets/shots/p40-2.webp",
+      "assets/shots/p40-3.webp",
+      "assets/shots/p40-4.webp",
+      "assets/shots/p40-5.webp"
+    ],
+    "highlights": [
+      "جديدة"
+    ],
+    "genre": "ألغاز – مطابقة",
+    "players": "1 - 2",
+    "online": "بدون نت"
+  }
+];
+
+        </script>
     <script>
         // ========== الشريط المتحرك ==========
         const messages = [
@@ -624,7 +1660,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
                     var picWrap = document.createElement('picture');
                     var srcAvif = document.createElement('source');
                     srcAvif.type = 'image/avif';
-                    srcAvif.srcset = coverBase + '-200.avif 200w, ' + coverBase + '-360.avif 360w';
+                    srcAvif.srcset = coverBase + '-200.avif 200w';
                     srcAvif.sizes = coverSizes;
                     picWrap.appendChild(srcAvif);
                     var srcWebp = document.createElement('source');
