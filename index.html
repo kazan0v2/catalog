@@ -583,7 +583,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 
         // عرض جميع الألعاب تلقائياً من ملف البيانات، بما فيها الألعاب الجديدة.
         const catalogGrid = document.getElementById('catalogGrid');
-        GAMES.forEach(game => {
+        GAMES.forEach((game, gi) => {
             const card = document.createElement('div');
             card.className = 'catalog-item';
             const wrapper = document.createElement('div');
@@ -595,7 +595,9 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             const picture = document.createElement('img');
             picture.src = game.cover || '';
             picture.alt = 'غلاف ' + game.title;
-            picture.loading = 'lazy';
+            picture.loading = gi < 6 ? 'eager' : 'lazy';
+            picture.decoding = 'async';
+            if (gi < 6) { try { picture.fetchPriority = 'high'; } catch (e) {} }
             link.appendChild(picture);
             wrapper.appendChild(link);
             const heart=document.createElement('button');heart.type='button';heart.className='ps4-fav-btn';heart.dataset.favorite=String(game.id);heart.setAttribute('aria-label','إضافة أو إزالة '+game.title+' من المفضلة');heart.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';wrapper.appendChild(heart);
@@ -778,7 +780,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
  const save=(k,a)=>{try{localStorage.setItem(k,JSON.stringify(a))}catch{}};
  let fav=load(favKey),recent=load(recentKey);
  const find=id=>GAMES.find(g=>String(g.id)===String(id));
- const row=(id)=>{const g=find(id);if(!g)return null;const a=document.createElement('a');a.className='ps4-mini-game game-image-link';a.href='game.html?id='+encodeURIComponent(g.id);const img=document.createElement('img');img.src=g.cover||'';img.loading='lazy';img.alt='';const name=document.createElement('span');name.textContent=g.title;a.append(img,name);return a};
+ const row=(id)=>{const g=find(id);if(!g)return null;const a=document.createElement('a');a.className='ps4-mini-game game-image-link';a.href='game.html?id='+encodeURIComponent(g.id);const img=document.createElement('img');img.src=g.cover||'';img.loading='lazy';img.decoding='async';img.alt='';const name=document.createElement('span');name.textContent=g.title;a.append(img,name);return a};
  function render(){
   document.querySelectorAll('[data-favorite]').forEach(b=>{const on=fav.includes(b.dataset.favorite);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
   const fb=document.getElementById('ps4Favorites'),fl=document.getElementById('ps4FavoritesList');fl.replaceChildren();const ids=fav.filter(id=>find(id));fb.hidden=!ids.length;
