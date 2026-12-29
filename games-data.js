@@ -777,6 +777,10 @@ const GAMES = [
     "images": [
       "https://c.top4top.io/p_3937r972b1.jpg",
       "https://d.top4top.io/p_3937dq1s32.jpg"
+    ,
+      "assets/screens/g33-1.jpg",
+      "assets/screens/g33-2.jpg",
+      "assets/screens/g33-3.jpg"
     ],
     "highlights": [
       "مميزة"
