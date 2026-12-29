@@ -32,7 +32,7 @@ const id=Number(new URLSearchParams(location.search).get('id'));
 const game=GAMES.find(g=>g.id===id);
 if(!game){document.getElementById('details').innerHTML='<h1>اللعبة غير موجودة</h1><p>ارجع للكتالوج واختار لعبة تانية.</p>';}else{
  document.title=game.title+' | كتالوج PS4';
- document.getElementById('cover').src=game.cover;
+ var coverEl=document.getElementById('cover');var coverBase=(game.cover||'').replace(/\.webp$/,'');coverEl.onerror=function(){if(game.cover&&this.getAttribute('src')!==game.cover)this.src=game.cover;};coverEl.src=(coverBase&&coverBase!==game.cover)?coverBase+'-200.webp':game.cover;
  document.getElementById('cover').alt=game.title;
  document.getElementById('name').textContent=game.title;
  document.getElementById('description').textContent=game.description;
@@ -60,7 +60,7 @@ if(!game){document.getElementById('details').innerHTML='<h1>اللعبة غير 
      btn.type='button'; btn.className='yt-facade';
      btn.setAttribute('aria-label','تشغيل فيديو '+(videoIndex+1)+' من '+game.title);
      const img=document.createElement('img');
-     img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
+     img.src='assets/videos/'+id+'.webp';
      img.onerror=function(){ if(!this.dataset.f){this.dataset.f='1';this.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';} };
      img.alt=''; img.loading='lazy'; img.decoding='async'; img.referrerPolicy='no-referrer';
      const badge=document.createElement('span'); badge.className='yt-play';
