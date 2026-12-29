@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>كتالوج ألعاب PS4 — سيبر بطرس</title>
-    <meta name="description" content="تعديل أجهزة PS4 من سوفت 7 لحد 14.05، و39 لعبة تختار منها. بيلا / شارع استديو باريس، بجوار مجيره الزوغبى القديمة — 01022571269" />
+    <meta name="description" content="تعديل أجهزة PS4 من سوفت 7 لحد 14.05، وألعاب تختار منها. بيلا / شارع استديو باريس، بجوار مجيره الزوغبى القديمة — 01022571269" />
     <meta property="og:title" content="كتالوج ألعاب PS4 — سيبر بطرس" />
-    <meta property="og:description" content="تعديل أجهزة PS4 من سوفت 7 لحد 14.05، و39 لعبة تختار منها. بيلا / شارع استديو باريس، بجوار مجيره الزوغبى القديمة — 01022571269" />
+    <meta property="og:description" content="تعديل أجهزة PS4 من سوفت 7 لحد 14.05، وألعاب تختار منها. بيلا / شارع استديو باريس، بجوار مجيره الزوغبى القديمة — 01022571269" />
     <meta property="og:url" content="https://kazan0v2.github.io/catalog/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="سيبر بطرس" />
@@ -16,7 +16,7 @@
     <meta property="og:image:alt" content="كتالوج ألعاب PS4 — سيبر بطرس" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="كتالوج ألعاب PS4 — سيبر بطرس" />
-    <meta name="twitter:description" content="تعديل أجهزة PS4 من سوفت 7 لحد 14.05، و39 لعبة تختار منها. بيلا / شارع استديو باريس، بجوار مجيره الزوغبى القديمة — 01022571269" />
+    <meta name="twitter:description" content="تعديل أجهزة PS4 من سوفت 7 لحد 14.05، وألعاب تختار منها. بيلا / شارع استديو باريس، بجوار مجيره الزوغبى القديمة — 01022571269" />
     <meta name="twitter:image" content="https://kazan0v2.github.io/catalog/assets/og-cover.jpg" />
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#007bff" />
@@ -1015,7 +1015,8 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
  const label=btn.textContent;
  btn.addEventListener('click',function(){
   var url=location.origin+location.pathname.replace(/index\.html$/,'');
-  var shareText='كتالوج ألعاب PS4 — سيبر بطرس\nتعديل أجهزة PS4 من سوفت 7 لحد 14.05، و39 لعبة تختار منها.\nبيلا / شارع استديو باريس، بجوار مجيره الزوغبى القديمة\n01022571269';
+  var gamesCount = (typeof GAMES !== 'undefined' && GAMES && GAMES.length) ? GAMES.length : 39;
+  var shareText='كتالوج ألعاب PS4 — سيبر بطرس\nتعديل أجهزة PS4 من سوفت 7 لحد 14.05، و'+gamesCount+' لعبة تختار منها.\nبيلا / شارع استديو باريس، بجوار مجيره الزوغبى القديمة\n01022571269';
   var data={title:'كتالوج ألعاب PS4 — سيبر بطرس',text:shareText,url:url};
   function copyFallback(){
    if(navigator.clipboard && navigator.clipboard.writeText){
