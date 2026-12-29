@@ -207,17 +207,22 @@ body.ps4-detail-open .ps4-library-drawer,body.ps4-detail-open .ps4-library-shade
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 body.ps4-detail-open .to-top{bottom:22px}
 /* تذييل المحل: الاسم والعنوان والرقم وزر المشاركة */
-.shop-footer{max-width:1200px;margin:44px auto 0;padding:0 20px 10px}
-.shop-footer-inner{max-width:560px;margin:0 auto;background:var(--card-bg);border:1px solid var(--input-border);border-radius:22px;box-shadow:var(--card-shadow);padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.shop-footer-name{font-size:1.2rem;font-weight:900;color:var(--text-color)}
-.shop-footer-address{font-size:.95rem;font-weight:700;color:var(--text-color);opacity:.75;line-height:1.9}
-.shop-footer-phone{display:inline-flex;align-items:center;gap:6px;font-size:.98rem;font-weight:800;color:#1c7a33;background-color:#e8f5e9;padding:7px 16px;border-radius:20px;direction:ltr;text-decoration:none;transition:background-color .3s ease,transform .2s ease}
-.shop-footer-phone:hover{background-color:#d0f0d4;transform:scale(1.03)}
-[data-theme="dark"] .shop-footer-phone{background-color:rgba(40,167,69,.2);color:#4cd964}
-[data-theme="light"] .shop-footer-phone{background-color:rgba(76,217,100,.16);color:#1c7a33}
-.shop-footer-share{margin-top:6px;border:0;border-radius:22px;padding:11px 22px;font:800 .95rem Cairo,sans-serif;color:#fff;background:linear-gradient(135deg,#007bff,#00d4ff);cursor:pointer;box-shadow:0 8px 18px rgba(0,123,255,.28);transition:transform .2s ease,box-shadow .2s ease}
-.shop-footer-share:hover{transform:translateY(-1px);box-shadow:0 12px 22px rgba(0,123,255,.34)}
-.shop-footer-share:active{transform:scale(.98)}
+.shop-footer{max-width:1200px;margin:36px auto 0;padding:0 20px 26px}
+.shop-footer-inner{max-width:none;min-height:270px;background:#070b0c;border:1px solid #14211f;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 70px rgba(0,255,204,.05);padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;position:relative;overflow:hidden}
+.shop-footer-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(115% 85% at 50% -10%,rgba(0,255,204,.16),transparent 62%);pointer-events:none}
+.vled{position:relative;font-family:'Cairo',sans-serif;font-weight:900;font-size:2.05rem;line-height:1.22;letter-spacing:.6px;background:linear-gradient(180deg,#ffffff 6%,#a6ffea 52%,#14dcae 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5px rgba(0,255,204,.95)) drop-shadow(0 0 18px rgba(0,255,204,.6)) drop-shadow(0 0 46px rgba(0,255,204,.35))}
+.vunderline{position:relative;width:148px;height:2px;border-radius:2px;background:#00ffcc;box-shadow:0 0 7px #00ffcc,0 0 20px rgba(0,255,204,.85),0 0 40px rgba(0,255,204,.45)}
+.vplate{position:relative;display:flex;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(0,255,204,.16);border-radius:11px;padding:7px 13px;box-shadow:inset 0 0 22px rgba(0,255,204,.05)}
+.vaddr-wrap{display:flex;align-items:center;gap:8px;direction:rtl}
+.vaddr{position:relative;font-size:.74rem;font-weight:400;color:#e9fffa;letter-spacing:.2px;line-height:1.7;max-width:none}
+.vpin{flex:0 0 auto;width:14px;height:14px;color:#00ffcc;filter:drop-shadow(0 0 5px rgba(0,255,204,.8));display:block}
+.vpin svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.vrow{position:relative;display:flex;align-items:center;gap:10px;margin-top:2px}
+.vrow .shop-footer-phone{display:inline-flex;align-items:center;gap:6px;direction:ltr;text-decoration:none;background:rgba(0,255,204,.1);color:#7dffe0;border:1px solid rgba(0,255,204,.45);font-size:.9rem;font-weight:800;padding:9px 16px;border-radius:20px;box-shadow:0 0 16px rgba(0,255,204,.16);transition:background-color .3s ease,transform .2s ease}
+.vrow .shop-footer-phone:hover{background:rgba(0,255,204,.18);transform:scale(1.03)}
+.vrow .shop-footer-share{margin-top:0;border:0;border-radius:14px;padding:11px 18px;font:900 .9rem Cairo,sans-serif;color:#03241f;background:linear-gradient(135deg,#00b894,#00ffcc);cursor:pointer;box-shadow:0 0 20px rgba(0,255,204,.35);transition:transform .2s ease,box-shadow .2s ease}
+.vrow .shop-footer-share:hover{transform:translateY(-1px);box-shadow:0 0 26px rgba(0,255,204,.5)}
+.vrow .shop-footer-share:active{transform:scale(.98)}
 body.ps4-detail-open .shop-footer{display:none!important}
 
 /* توهج خفيف في خلفية الصفحة (ثابت مع التمرير) يدّي عمق بدل اللون السادة */
@@ -350,10 +355,18 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 
     <footer class="shop-footer" id="shopFooter">
         <div class="shop-footer-inner">
-            <div class="shop-footer-name">سيبر بطرس</div>
-            <div class="shop-footer-address">بيلا شارع استديو باريس بجوار مجيره الزوغبى القديمة</div>
-            <a class="shop-footer-phone" href="https://wa.me/201022571269" target="_blank" rel="noopener">📞 01022571269</a>
-            <button type="button" class="shop-footer-share" id="shopFooterShare">📤 شارك الكتالوج</button>
+            <div class="vled">سيبر بطرس</div>
+            <div class="vunderline"></div>
+            <div class="vplate">
+                <div class="vaddr-wrap">
+                    <div class="vaddr">بيلا شارع استديو باريس بجوار مجيره الزوغبى القديمة</div>
+                    <span class="vpin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+                </div>
+            </div>
+            <div class="vrow">
+                <a class="shop-footer-phone" href="https://wa.me/201022571269" target="_blank" rel="noopener">📞 01022571269</a>
+                <button type="button" class="shop-footer-share" id="shopFooterShare">📤 شارك الكتالوج</button>
+            </div>
         </div>
     </footer>
 
