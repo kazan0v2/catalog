@@ -19,6 +19,8 @@
             --card-shadow: 0 10px 24px rgba(92,68,35,0.10), 0 2px 5px rgba(92,68,35,0.06);
             --card-shadow-hover: 0 18px 34px rgba(92,68,35,0.17), 0 3px 8px rgba(92,68,35,0.09);
             --neon-color: #00d4ff;
+            --glow-a: rgba(0,123,255,0.13);
+            --glow-b: rgba(102,16,242,0.08);
         }
         [data-theme="dark"] {
             --bg-color: #121212;
@@ -31,6 +33,8 @@
             --card-shadow: 0 12px 28px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.4);
             --card-shadow-hover: 0 20px 42px rgba(0,0,0,0.66), 0 3px 9px rgba(0,0,0,0.5);
             --neon-color: #00ffcc;
+            --glow-a: rgba(0,212,255,0.12);
+            --glow-b: rgba(102,16,242,0.16);
         }
         * {
             box-sizing: border-box;
@@ -202,9 +206,16 @@ body.ps4-detail-open .ps4-library-drawer,body.ps4-detail-open .ps4-library-shade
 .to-top{position:fixed;right:18px;bottom:22px;z-index:950;width:46px;height:46px;border-radius:50%;border:1px solid var(--input-border);background:var(--card-bg);color:var(--text-color);font-size:1.35rem;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px var(--shadow-color);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 body.ps4-detail-open .to-top{bottom:22px}
+/* توهج خفيف في خلفية الصفحة (ثابت مع التمرير) يدّي عمق بدل اللون السادة */
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(115% 62% at 50% -12%,var(--glow-a),transparent 72%),radial-gradient(75% 48% at 88% 108%,var(--glow-b),transparent 74%);background-repeat:no-repeat}
+
+/* لمسة عند الضغط: الكارت يتقلص ٢٪ بسرعة كأنه زرار */
+.catalog-item{-webkit-tap-highlight-color:transparent}
+.catalog-item:active{transform:scale(.98)!important;transition:transform .09s ease-out,box-shadow .09s ease-out!important;transition-delay:0s!important;box-shadow:var(--card-shadow)!important}
 @media (prefers-reduced-motion: reduce){
  .catalog-item,.catalog-item:not(.revealed){opacity:1!important;transform:none!important;transition:none!important}
  .catalog-item:hover .image-wrapper img,.catalog-item:focus-within .image-wrapper img{transform:none}
+ .catalog-item:active{transform:none!important;transition:none!important}
  .to-top{transition:none}
 }
 </style>
