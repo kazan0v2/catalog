@@ -89,5 +89,5 @@ const theme=document.getElementById('theme');function setTheme(dark){document.bo
 setTheme(localStorage.getItem('ps4-theme')!=='light');theme.onclick=()=>setTheme(document.body.dataset.theme!=='dark');
 function closeZoom(){document.getElementById('overlay').classList.remove('open')}
 document.getElementById('close').onclick=closeZoom;document.getElementById('overlay').addEventListener('click',closeZoom);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom()});
-</script><script src="music-player.js"></script>
+</script><script src="music-player.js" defer></script>
 </body></html>
