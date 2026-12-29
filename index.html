@@ -128,7 +128,7 @@
         .item-title { font-size: 1.15rem; font-weight: 600; color: var(--text-color); margin-bottom: 8px; transition: color 0.3s ease; }
         .catalog-item:hover .item-title { color: #007bff; }
         [data-theme="dark"] .catalog-item:hover .item-title { color: #00ffcc; }
-        .item-phone { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.95rem; font-weight: 700; color: #1c7a33; background-color: #e8f5e9; padding: 6px 14px; border-radius: 20px; direction: ltr; text-decoration: none; transition: background-color 0.3s ease, transform 0.2s ease; }
+        .item-phone { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.95rem; font-weight: 700; color: #1c7a33; background-color: #e8f5e9; padding: 6px 14px; border-radius: 20px; direction: ltr; text-decoration: none; transition: background-color 0.3s ease, transform 0.2s ease; user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; cursor: text; }
         .item-phone:hover { background-color: #d0f0d4; transform: scale(1.03); }
         [data-theme="dark"] .item-phone { background-color: rgba(40,167,69,0.2); color: #4cd964; }
         /* الوضع الفاتح: الجزء السفلي من الكارت (تحت الصورة) غامق بنص فاتح */
@@ -632,14 +632,26 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             const hint = document.createElement('div');
             hint.className = 'game-detail-hint';
             hint.textContent = 'اضغط على الصورة لعرض التفاصيل ←';
-            const phone = document.createElement('a');
+            const phone = document.createElement('span');
             phone.className = 'item-phone';
-            phone.href = 'https://wa.me/201022571269';
-            phone.target = '_blank';
-            phone.rel = 'noopener';
             phone.textContent = '📞 01022571269';
             content.append(title, hint, phone);
             card.append(wrapper, content);
+
+            // دوسة واحدة على أي حتة في الكارت (بما فيها الرقم) تفتح تفاصيل اللعبة،
+            // ودوسة مطولة على الرقم بتحدد النص عشان الزبون ينسخه، ومفيش أي فتح واتساب من الكارت.
+            let pressStart = 0, longPressed = false;
+            card.addEventListener('pointerdown', () => { pressStart = Date.now(); longPressed = false; }, { passive: true });
+            card.addEventListener('pointerup', () => { if (pressStart && Date.now() - pressStart >= 450) longPressed = true; }, { passive: true });
+            phone.addEventListener('contextmenu', () => { longPressed = true; });
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.ps4-fav-btn')) return;              // زرار المفضلة ليه شغله
+                if (e.target.closest('a')) return;                         // لينك الصورة بيتنقل بنفسه
+                if (longPressed || (pressStart && Date.now() - pressStart >= 450)) { longPressed = false; return; }
+                const sel = window.getSelection ? String(window.getSelection()) : '';
+                if (sel.length) return;                                    // فيه نص محدد → متفتحش اللعبة
+                location.href = 'game.html?id=' + encodeURIComponent(game.id);
+            });
             catalogGrid.insertBefore(card, document.getElementById('noResults'));
         });
 
