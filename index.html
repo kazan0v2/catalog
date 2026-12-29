@@ -597,8 +597,9 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             // كل حاجة مبنية بـappendChild وES5، وأي خطأ بيرجع لصورة WebP عادية.
             var coverBase = (game.cover || '').replace(/\.webp$/, '');
             var coverSizes = '(max-width:650px) 190px, 320px';
+            var cover200 = (coverBase && coverBase !== game.cover) ? coverBase + '-200.webp' : (game.cover || '');
             var coverImg = document.createElement('img');
-            coverImg.src = game.cover || '';
+            coverImg.src = cover200;
             coverImg.alt = 'غلاف ' + game.title;
             coverImg.loading = gi < 6 ? 'eager' : 'lazy';
             coverImg.decoding = 'async';
@@ -614,10 +615,10 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
                     picWrap.appendChild(srcAvif);
                     var srcWebp = document.createElement('source');
                     srcWebp.type = 'image/webp';
-                    srcWebp.srcset = coverBase + '-200.webp 200w, ' + game.cover + ' 360w';
+                    srcWebp.srcset = cover200 + ' 200w';
                     srcWebp.sizes = coverSizes;
                     picWrap.appendChild(srcWebp);
-                    coverImg.srcset = coverBase + '-200.webp 200w, ' + game.cover + ' 360w';
+                    coverImg.srcset = cover200 + ' 200w';
                     coverImg.sizes = coverSizes;
                     picWrap.appendChild(coverImg);
                     coverEl = picWrap;
@@ -627,13 +628,20 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             coverImg.onerror = function () {
                 try {
                     if (coverEl !== coverImg && coverEl.parentNode) {
+                        // فشل AVIF أو فشل أي مصدر جوه <picture> → نرجع لصورة WebP 200 عادية
                         var plain = document.createElement('img');
-                        plain.src = game.cover || '';
+                        plain.src = cover200 || game.cover || '';
                         plain.alt = coverImg.alt;
                         plain.loading = coverImg.loading;
                         plain.decoding = 'async';
+                        plain.onerror = function () {
+                            try { if (game.cover && plain.getAttribute('src') !== game.cover) plain.src = game.cover; } catch (e3) {}
+                        };
                         coverEl.parentNode.replaceChild(plain, coverEl);
                         coverEl = plain;
+                    } else if (game.cover && coverImg.getAttribute('src') !== game.cover) {
+                        // الصورة 200 نفسها مش موجودة → نرجع للـ360 WebP
+                        coverImg.src = game.cover;
                     }
                 } catch (e2) {}
             };
