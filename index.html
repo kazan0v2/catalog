@@ -248,7 +248,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 #ps4InlineDetails .dcard{border:1px solid var(--input-border);border-radius:20px;background:var(--card-bg);padding:24px;box-shadow:0 10px 30px var(--shadow-color)}
 #ps4InlineDetails .dhead{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center}
 #ps4InlineDetails .dcover{width:100%;max-height:360px;object-fit:contain;border-radius:12px;padding:12px;background:var(--input-bg)}
-#ps4InlineDetails .dtitle{font-size:clamp(1.45rem,4vw,2.4rem);line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+#ps4InlineDetails .dtitle{font-size:clamp(1.9rem,8vw,2.9rem);font-weight:900;line-height:1.35;margin:6px 0 10px;overflow-wrap:anywhere}
 #ps4InlineDetails .dmeta{color:#00c9a7;font-weight:900}
 #ps4InlineDetails .dbadge{display:inline-block;background:#e50932;color:#fff;border-radius:99px;padding:6px 13px;font-weight:900} #ps4InlineDetails .dbadge[hidden]{display:none!important}
 #ps4InlineDetails .ddesc{white-space:pre-line;line-height:2;color:var(--text-color);opacity:.8}
@@ -267,7 +267,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 #ps4InlineDetails .dzoom.open{display:flex}#ps4InlineDetails .dzoomcontent{position:relative;display:inline-flex;max-width:95%;max-height:90vh}
 #ps4InlineDetails .dzoomcontent img{display:block;max-width:100%;max-height:90vh;object-fit:contain}
 #ps4InlineDetails .dzoomclose{position:absolute;top:12px;left:15px;color:white;background:none;border:0;font-size:36px;cursor:pointer}
-@media(max-width:650px){#ps4InlineDetails .dhead{grid-template-columns:1fr}#ps4InlineDetails .dcard{padding:16px}#ps4InlineDetails .dwm{font-size:11px;gap:5px;padding:5px 8px}}
+@media(max-width:650px){#ps4InlineDetails .dhead{grid-template-columns:1fr}#ps4InlineDetails .dcard{padding:16px}#ps4InlineDetails .dwm{font-size:13px;gap:6px;padding:6px 10px}}
 /* ==== إضافات: زر اطلب لعبة + زر مشاركة اللعبة ==== */
 .controls-container{flex-wrap:wrap;gap:10px;align-items:center}
 .controls-container .search-box{flex:1 1 240px;min-width:0}
@@ -381,7 +381,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         </div>
         <p class="request-hint">مش لاقي لعبة في الكتالوج؟ اكتب اسمها وهنبعت طلبك على واتساب.</p>
         <label class="request-label" for="requestName">اسم اللعبة</label>
-        <input type="text" id="requestName" class="request-input" placeholder="مثال: God of War" autocomplete="off">
+        <input type="text" id="requestName" class="request-input" autocomplete="off">
         <label class="request-label" for="requestNotes">ملاحظات (الجهاز أو أي تفاصيل)</label>
         <input type="text" id="requestNotes" class="request-input" placeholder="اختياري">
         <div class="request-error" id="requestError" role="alert" hidden>اكتب اسم اللعبة الأول.</div>
