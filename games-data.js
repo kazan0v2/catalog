@@ -61,6 +61,10 @@ const GAMES = [
     "images": [
       "https://h.top4top.io/p_3937zx1ik1.jpg",
       "https://i.top4top.io/p_3937ei82d2.jpg"
+    ,
+      "assets/screens/g3-3.jpg",
+      "assets/screens/g3-4.jpg",
+      "assets/screens/g3-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -81,6 +85,10 @@ const GAMES = [
     "images": [
       "https://h.top4top.io/p_39378n5ac1.jpg",
       "https://i.top4top.io/p_3937op7zr2.jpg"
+    ,
+      "assets/screens/g4-3.jpg",
+      "assets/screens/g4-4.jpg",
+      "assets/screens/g4-5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -102,6 +110,10 @@ const GAMES = [
     "images": [
       "https://e.top4top.io/p_3937tn5lr1.jpg",
       "https://f.top4top.io/p_39376l4482.jpg"
+    ,
+      "assets/screens/g5-3.jpg",
+      "assets/screens/g5-4.jpg",
+      "assets/screens/g5-5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -123,6 +135,10 @@ const GAMES = [
     "images": [
       "https://a.top4top.io/p_39376dyuo1.jpg",
       "https://b.top4top.io/p_39376b2b22.jpg"
+    ,
+      "assets/screens/g6-3.jpg",
+      "assets/screens/g6-4.jpg",
+      "assets/screens/g6-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -143,6 +159,10 @@ const GAMES = [
     "images": [
       "https://k.top4top.io/p_3937osv3q1.jpg",
       "https://l.top4top.io/p_3937h9eaz2.jpg"
+    ,
+      "assets/screens/g7-3.jpg",
+      "assets/screens/g7-4.jpg",
+      "assets/screens/g7-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -163,6 +183,10 @@ const GAMES = [
     "images": [
       "https://e.top4top.io/p_3937kqcbx1.jpg",
       "https://f.top4top.io/p_3937t50kj2.png"
+    ,
+      "assets/screens/g8-3.jpg",
+      "assets/screens/g8-4.jpg",
+      "assets/screens/g8-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -184,6 +208,10 @@ const GAMES = [
     "images": [
       "https://e.top4top.io/p_3937bl0y81.jpg",
       "https://f.top4top.io/p_3937hq7h32.jpg"
+    ,
+      "assets/screens/g9-3.jpg",
+      "assets/screens/g9-4.jpg",
+      "assets/screens/g9-5.jpg"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -205,6 +233,10 @@ const GAMES = [
     "images": [
       "https://g.top4top.io/p_3937wk0qa1.jpg",
       "https://h.top4top.io/p_3937ztjri2.jpg"
+    ,
+      "assets/screens/g10-3.jpg",
+      "assets/screens/g10-4.jpg",
+      "assets/screens/g10-5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -268,6 +300,10 @@ const GAMES = [
     "images": [
       "https://e.top4top.io/p_3937l4mqf1.jpg",
       "https://f.top4top.io/p_39372huyr2.jpg"
+    ,
+      "assets/screens/g13-3.jpg",
+      "assets/screens/g13-4.jpg",
+      "assets/screens/g13-5.jpg"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -314,6 +350,8 @@ const GAMES = [
       "https://j.top4top.io/p_3937ik1zg3.jpg",
       "https://i.top4top.io/p_393739dm22.jpg",
       "https://h.top4top.io/p_3937pqfl81.jpg"
+    ,
+      "assets/screens/g15-5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا"
@@ -337,6 +375,8 @@ const GAMES = [
       "https://f.top4top.io/p_3937bjtlo2.jpg",
       "https://e.top4top.io/p_3937nix081.jpg",
       "https://k.top4top.io/p_3937a36o36.jpg"
+    ,
+      "assets/screens/g16-5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -359,6 +399,10 @@ const GAMES = [
     "images": [
       "https://b.top4top.io/p_39379pkkm1.jpg",
       "https://c.top4top.io/p_393790rt42.jpg"
+    ,
+      "assets/screens/g17-3.jpg",
+      "assets/screens/g17-4.jpg",
+      "assets/screens/g17-5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -405,6 +449,10 @@ const GAMES = [
     "images": [
       "https://j.top4top.io/p_3937ii9c71.jpg",
       "https://k.top4top.io/p_3937seuxx2.jpg"
+    ,
+      "assets/screens/g19-3.jpg",
+      "assets/screens/g19-4.jpg",
+      "assets/screens/g19-5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -474,6 +522,10 @@ const GAMES = [
     "images": [
       "https://d.top4top.io/p_39373vtfv1.jpg",
       "https://e.top4top.io/p_3937d1vai2.jpg"
+    ,
+      "assets/screens/g22-3.jpg",
+      "assets/screens/g22-4.jpg",
+      "assets/screens/g22-5.jpg"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -495,6 +547,10 @@ const GAMES = [
     "images": [
       "https://f.top4top.io/p_3937l82ha1.jpg",
       "https://g.top4top.io/p_39377spmk2.jpg"
+    ,
+      "assets/screens/g23-3.jpg",
+      "assets/screens/g23-4.jpg",
+      "assets/screens/g23-5.jpg"
     ],
     "genre": "محاكاة – سيارات – ميكانيكا",
     "players": "1",
@@ -532,6 +588,10 @@ const GAMES = [
     "images": [
       "https://g.top4top.io/p_3937dlnm91.jpg",
       "https://h.top4top.io/p_39372hw9j2.jpg"
+    ,
+      "assets/screens/g25-3.jpg",
+      "assets/screens/g25-4.jpg",
+      "assets/screens/g25-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -552,6 +612,10 @@ const GAMES = [
     "images": [
       "https://c.top4top.io/p_3937ciysp1.jpg",
       "https://d.top4top.io/p_3937v4prh2.jpg"
+    ,
+      "assets/screens/g26-3.jpg",
+      "assets/screens/g26-4.jpg",
+      "assets/screens/g26-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -572,6 +636,10 @@ const GAMES = [
     "images": [
       "https://a.top4top.io/p_3937f62yn1.jpg",
       "https://b.top4top.io/p_3937oslc22.jpg"
+    ,
+      "assets/screens/g27-3.jpg",
+      "assets/screens/g27-4.jpg",
+      "assets/screens/g27-5.jpg"
     ],
     "genre": "مغامرات – منصات – عائلية",
     "players": "1",
@@ -590,6 +658,10 @@ const GAMES = [
     "images": [
       "https://g.top4top.io/p_3937cttzi1.jpg",
       "https://h.top4top.io/p_393733ojx2.jpg"
+    ,
+      "assets/screens/g28-3.jpg",
+      "assets/screens/g28-4.jpg",
+      "assets/screens/g28-5.jpg"
     ],
     "genre": "كوميديا – ألغاز – تخطيط",
     "players": "1",
@@ -607,6 +679,10 @@ const GAMES = [
     "images": [
       "https://h.top4top.io/p_3937hhd8f1.jpg",
       "https://i.top4top.io/p_39373hirq2.jpg"
+    ,
+      "assets/screens/g29-3.jpg",
+      "assets/screens/g29-4.jpg",
+      "assets/screens/g29-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -629,6 +705,9 @@ const GAMES = [
       "https://b.top4top.io/p_3937h4c5u1.jpg",
       "https://c.top4top.io/p_3937syr952.jpg",
       "https://d.top4top.io/p_3937oi39c3.jpg"
+    ,
+      "assets/screens/g30-4.jpg",
+      "assets/screens/g30-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -649,6 +728,10 @@ const GAMES = [
     "images": [
       "https://l.top4top.io/p_3937jvec91.jpg",
       "https://a.top4top.io/p_3937bz0e82.jpg"
+    ,
+      "assets/screens/g31-3.jpg",
+      "assets/screens/g31-4.jpg",
+      "assets/screens/g31-5.jpg"
     ],
     "highlights": [
       "مميزة"
@@ -670,6 +753,10 @@ const GAMES = [
     "images": [
       "https://i.top4top.io/p_3937zlooo1.jpg",
       "https://j.top4top.io/p_3937y04j12.jpg"
+    ,
+      "assets/screens/g32-3.jpg",
+      "assets/screens/g32-4.jpg",
+      "assets/screens/g32-5.jpg"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -711,6 +798,10 @@ const GAMES = [
     "images": [
       "https://i.top4top.io/p_3939g1kwy1.jpg",
       "https://j.top4top.io/p_3939lmadu2.jpg"
+    ,
+      "assets/screens/g34-3.jpg",
+      "assets/screens/g34-4.jpg",
+      "assets/screens/g34-5.jpg"
     ],
     "highlights": [
       "جديدة"
@@ -734,6 +825,8 @@ const GAMES = [
       "https://c.top4top.io/p_3952abbbz3.jpg",
       "https://d.top4top.io/p_3952z2qp84.jpg",
       "https://e.top4top.io/p_3952me7835.jpg"
+    ,
+      "assets/screens/g35-5.jpg"
     ],
     "highlights": [
       "الأكثر طلبًا",
