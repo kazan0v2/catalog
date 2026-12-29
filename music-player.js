@@ -58,7 +58,12 @@ window.__ps4PauseForTrailer=()=>{pausedForVideo=true;audio.pause();render();};
 // on scroll as a best effort. Browser autoplay policies still apply.
 // الموسيقى مبتتحمّلش ولا بتشتغل غير لما الزبون يدوس زرار التشغيل بنفسه.
 window.addEventListener('scroll',userGesture,{passive:true});
-btn.addEventListener('pointerdown',e=>e.stopPropagation());btn.addEventListener('touchstart',e=>e.stopPropagation());btn.addEventListener('click',()=>{userMuted=!userMuted;userWants=!userMuted;localStorage.setItem(KEY,userMuted?'1':'0');if(userMuted){audio.pause();}else{pausedForVideo=false;ensureLoaded();attempt();}render();});
+btn.addEventListener('pointerdown',e=>e.stopPropagation());btn.addEventListener('touchstart',e=>e.stopPropagation());btn.addEventListener('click',function(){
+ // أول دوسة بتشغّل، والدوسة اللي بعدها بتوقف (مش بتعمل دوسة ضايعة)
+ if(!userWants){userWants=true;userMuted=false;localStorage.setItem(KEY,'0');pausedForVideo=false;ensureLoaded();attempt();}
+ else{userWants=false;userMuted=true;localStorage.setItem(KEY,'1');try{audio.pause();}catch(e){}}
+ render();
+});
 const homeBtn=document.querySelector('.theme-toggle-btn');
 if(homeBtn){homeBtn.insertAdjacentElement('afterend',btn);const bar=homeBtn.parentElement;if(bar){bar.style.gap='10px';bar.style.flexWrap='wrap';}}
 else {const detailBtn=document.querySelector('.theme');if(detailBtn){detailBtn.insertAdjacentElement('afterend',btn);}}
