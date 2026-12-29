@@ -309,6 +309,18 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
 #ps4InlineDetails .dshare{display:inline-block;background:#007bff;color:#fff;border:0;border-radius:24px;padding:10px 20px;font-family:'Cairo',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:transform .2s ease,background-color .3s ease}
 #ps4InlineDetails .dshare:hover{transform:translateY(-1px);background:#0069d9}
 @media(max-width:650px){#ps4InlineDetails .dactions{flex-direction:column;align-items:stretch}#ps4InlineDetails .dactions .dcontact,#ps4InlineDetails .dactions .dshare{text-align:center}}</style>
+<style>
+/* ==== زر «اطلب لعبة»: نبضة + لمعة + دخول ==== */
+.request-open{position:relative;overflow:hidden;border:2px solid rgba(0,255,204,.85);background:linear-gradient(135deg,#00b894,#00ffcc);color:#03241f;box-shadow:0 6px 18px rgba(0,255,204,.35);animation:roEnter .55s ease-out both,roPulse 3.6s ease-in-out .55s infinite}
+.request-open:hover{background:linear-gradient(135deg,#00c9a7,#00ffcc);color:#03241f;transform:scale(1.04)}
+[data-theme="dark"] .request-open{border-color:rgba(0,255,204,.85);color:#03241f}
+[data-theme="dark"] .request-open:hover{background:linear-gradient(135deg,#00c9a7,#00ffcc);color:#03241f}
+.request-open::after{content:'';position:absolute;top:-10%;left:-70%;width:42%;height:120%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);pointer-events:none;animation:roShine 3.6s ease-in-out .75s infinite}
+@keyframes roEnter{from{opacity:0;transform:translateY(7px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes roPulse{0%{box-shadow:0 6px 18px rgba(0,255,204,.35),0 0 0 0 rgba(0,255,204,.35)}12%{box-shadow:0 6px 26px rgba(0,255,204,.65),0 0 0 6px rgba(0,255,204,.22)}30%{box-shadow:0 6px 20px rgba(0,255,204,.4),0 0 0 16px rgba(0,255,204,0)}72%,100%{box-shadow:0 6px 18px rgba(0,255,204,.35),0 0 0 0 rgba(0,255,204,0)}}
+@keyframes roShine{0%{left:-70%}26%{left:130%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.request-open{animation:none!important}.request-open::after{display:none!important}}
+</style>
 </head>
 <body data-theme="dark">
 
