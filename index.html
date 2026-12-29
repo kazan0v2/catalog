@@ -212,9 +212,9 @@ body.ps4-detail-open .to-top{bottom:22px}
 .shop-footer-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(115% 85% at 50% -10%,rgba(0,255,204,.16),transparent 62%);pointer-events:none}
 .vled{position:relative;font-family:'Cairo',sans-serif;font-weight:900;font-size:2.05rem;line-height:1.22;letter-spacing:.6px;background:linear-gradient(180deg,#ffffff 6%,#a6ffea 52%,#14dcae 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5px rgba(0,255,204,.95)) drop-shadow(0 0 18px rgba(0,255,204,.6)) drop-shadow(0 0 46px rgba(0,255,204,.35))}
 .vunderline{position:relative;width:148px;height:2px;border-radius:2px;background:#00ffcc;box-shadow:0 0 7px #00ffcc,0 0 20px rgba(0,255,204,.85),0 0 40px rgba(0,255,204,.45)}
-.vplate{position:relative;display:flex;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(0,255,204,.16);border-radius:11px;padding:7px 13px;box-shadow:inset 0 0 22px rgba(0,255,204,.05)}
-.vaddr-wrap{display:flex;align-items:center;gap:8px;direction:rtl}
-.vaddr{position:relative;font-size:.88rem;font-weight:600;color:#e9fffa;letter-spacing:0;line-height:1.75;max-width:none;text-align:center}
+.vplate{position:relative;display:flex;align-items:center;width:100%;max-width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(0,255,204,.16);border-radius:11px;padding:7px 13px;box-shadow:inset 0 0 22px rgba(0,255,204,.05)}
+.vaddr-wrap{display:flex;align-items:center;gap:8px;direction:rtl;max-width:100%;overflow:hidden}
+.vaddr{position:relative;font-size:.88rem;font-weight:600;color:#e9fffa;letter-spacing:0;line-height:1.25;white-space:nowrap;max-width:none;text-align:center}
 .vpin{flex:0 0 auto;width:14px;height:14px;color:#00ffcc;filter:drop-shadow(0 0 5px rgba(0,255,204,.8));display:block}
 .vpin svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
 .vrow{position:relative;display:flex;align-items:center;gap:10px;margin-top:2px}
@@ -359,7 +359,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             <div class="vunderline"></div>
             <div class="vplate">
                 <div class="vaddr-wrap">
-                    <div class="vaddr">بيلا شارع استديو باريس<br>بجوار مجيره الزوغبى القديمة</div>
+                    <div class="vaddr">بيلا شارع استديو باريس بجوار مجيره الزوغبى القديمة</div>
                     <span class="vpin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
                 </div>
             </div>
@@ -654,6 +654,35 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             updateCounter();
         });
 
+
+    // --- ضبط عنوان المحل على عرض اللوحة بالظبط (سطر واحد) ---
+    function fitShopAddress() {
+        var plate = document.querySelector('.vplate');
+        var addr = document.querySelector('.vaddr');
+        var pin = document.querySelector('.vpin');
+        if (!plate || !addr) return;
+        var cs = getComputedStyle(plate);
+        var inner = plate.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var pinW = pin ? (pin.offsetWidth + 8) : 0;
+        var avail = inner - pinW;
+        if (avail <= 0) return;
+        var prevPos = addr.style.position, prevVis = addr.style.visibility, prevW = addr.style.width;
+        addr.style.position = 'absolute';
+        addr.style.visibility = 'hidden';
+        addr.style.width = 'max-content';
+        addr.style.fontSize = '100px';
+        var w100 = addr.getBoundingClientRect().width || 1;
+        var size = 100 * avail / w100;
+        if (size < 11) size = 11;
+        addr.style.position = prevPos;
+        addr.style.visibility = prevVis;
+        addr.style.width = prevW;
+        addr.style.fontSize = size.toFixed(2) + 'px';
+    }
+    window.addEventListener('load', fitShopAddress);
+    window.addEventListener('resize', fitShopAddress);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitShopAddress); }
+    fitShopAddress();
         themeToggleBtn.addEventListener('click', () => {
             if (body.getAttribute('data-theme') === 'light') {
                 body.setAttribute('data-theme', 'dark');
