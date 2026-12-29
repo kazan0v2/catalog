@@ -214,13 +214,13 @@ body.ps4-detail-open .to-top{bottom:22px}
 .vunderline{position:relative;width:148px;height:2px;border-radius:2px;background:#00ffcc;box-shadow:0 0 7px #00ffcc,0 0 20px rgba(0,255,204,.85),0 0 40px rgba(0,255,204,.45)}
 .vplate{position:relative;display:flex;align-items:center;width:100%;max-width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(0,255,204,.16);border-radius:11px;padding:7px 13px;box-shadow:inset 0 0 22px rgba(0,255,204,.05)}
 .vaddr-wrap{display:flex;align-items:center;gap:8px;direction:rtl;max-width:100%;overflow:hidden}
-.vaddr{position:relative;font-size:.88rem;font-weight:600;color:#e9fffa;letter-spacing:0;line-height:1.25;white-space:nowrap;max-width:none;text-align:center}
+.vaddr{position:relative;font-size:clamp(.6rem,2.95vw,.95rem);font-weight:600;color:#e9fffa;letter-spacing:0;line-height:1.25;white-space:nowrap;max-width:none;text-align:center}
 .vpin{flex:0 0 auto;width:14px;height:14px;color:#00ffcc;filter:drop-shadow(0 0 5px rgba(0,255,204,.8));display:block}
 .vpin svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
-.vrow{position:relative;display:flex;align-items:center;gap:10px;margin-top:2px}
-.vrow .shop-footer-phone{display:inline-flex;align-items:center;gap:6px;direction:ltr;text-decoration:none;background:rgba(0,255,204,.1);color:#7dffe0;border:1px solid rgba(0,255,204,.45);font-size:.9rem;font-weight:800;padding:9px 16px;border-radius:20px;box-shadow:0 0 16px rgba(0,255,204,.16);transition:background-color .3s ease,transform .2s ease}
+.vrow{position:relative;display:flex;align-items:stretch;flex-wrap:nowrap;gap:10px;margin-top:2px;width:100%}
+.vrow .shop-footer-phone{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;direction:ltr;white-space:nowrap;height:44px;box-sizing:border-box;text-decoration:none;background:rgba(0,255,204,.1);color:#7dffe0;border:1px solid rgba(0,255,204,.45);font-size:clamp(.74rem,3.6vw,.9rem);font-weight:800;padding:0 8px;border-radius:20px;box-shadow:0 0 16px rgba(0,255,204,.16);transition:background-color .3s ease,transform .2s ease}
 .vrow .shop-footer-phone:hover{background:rgba(0,255,204,.18);transform:scale(1.03)}
-.vrow .shop-footer-share{margin-top:0;border:0;border-radius:14px;padding:11px 18px;font:900 .9rem Cairo,sans-serif;color:#03241f;background:linear-gradient(135deg,#00b894,#00ffcc);cursor:pointer;box-shadow:0 0 20px rgba(0,255,204,.35);transition:transform .2s ease,box-shadow .2s ease}
+.vrow .shop-footer-share{flex:1 1 0;min-width:0;margin-top:0;border:0;border-radius:14px;height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 8px;font:900 clamp(.74rem,3.6vw,.9rem) Cairo,sans-serif;color:#03241f;background:linear-gradient(135deg,#00b894,#00ffcc);cursor:pointer;box-shadow:0 0 20px rgba(0,255,204,.35);transition:transform .2s ease,box-shadow .2s ease}
 .vrow .shop-footer-share:hover{transform:translateY(-1px);box-shadow:0 0 26px rgba(0,255,204,.5)}
 .vrow .shop-footer-share:active{transform:scale(.98)}
 body.ps4-detail-open .shop-footer{display:none!important}
@@ -661,8 +661,9 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         var addr = document.querySelector('.vaddr');
         var pin = document.querySelector('.vpin');
         if (!plate || !addr) return;
-        var cs = getComputedStyle(plate);
-        var inner = plate.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var wrap = document.querySelector('.vaddr-wrap') || plate;
+        var ws = getComputedStyle(wrap);
+        var inner = wrap.clientWidth - parseFloat(ws.paddingLeft) - parseFloat(ws.paddingRight);
         var pinW = pin ? (pin.offsetWidth + 8) : 0;
         var avail = inner - pinW;
         if (avail <= 0) return;
@@ -673,7 +674,7 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         addr.style.fontSize = '100px';
         var w100 = addr.getBoundingClientRect().width || 1;
         var size = 100 * avail / w100;
-        if (size < 11) size = 11;
+        if (size < 10) size = 10;
         addr.style.position = prevPos;
         addr.style.visibility = prevVis;
         addr.style.width = prevW;
