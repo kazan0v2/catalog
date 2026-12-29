@@ -206,6 +206,20 @@ body.ps4-detail-open .ps4-library-drawer,body.ps4-detail-open .ps4-library-shade
 .to-top{position:fixed;right:18px;bottom:22px;z-index:950;width:46px;height:46px;border-radius:50%;border:1px solid var(--input-border);background:var(--card-bg);color:var(--text-color);font-size:1.35rem;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px var(--shadow-color);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 body.ps4-detail-open .to-top{bottom:22px}
+/* تذييل المحل: الاسم والعنوان والرقم وزر المشاركة */
+.shop-footer{max-width:1200px;margin:44px auto 0;padding:0 20px 10px}
+.shop-footer-inner{background:var(--card-bg);border:1px solid var(--input-border);border-radius:22px;box-shadow:var(--card-shadow);padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.shop-footer-name{font-size:1.2rem;font-weight:900;color:var(--text-color)}
+.shop-footer-address{font-size:.95rem;font-weight:700;color:var(--text-color);opacity:.75;line-height:1.9}
+.shop-footer-phone{display:inline-flex;align-items:center;gap:6px;font-size:.98rem;font-weight:800;color:#1c7a33;background-color:#e8f5e9;padding:7px 16px;border-radius:20px;direction:ltr;text-decoration:none;transition:background-color .3s ease,transform .2s ease}
+.shop-footer-phone:hover{background-color:#d0f0d4;transform:scale(1.03)}
+[data-theme="dark"] .shop-footer-phone{background-color:rgba(40,167,69,.2);color:#4cd964}
+[data-theme="light"] .shop-footer-phone{background-color:rgba(76,217,100,.16);color:#1c7a33}
+.shop-footer-share{margin-top:6px;border:0;border-radius:22px;padding:11px 22px;font:800 .95rem Cairo,sans-serif;color:#fff;background:linear-gradient(135deg,#007bff,#00d4ff);cursor:pointer;box-shadow:0 8px 18px rgba(0,123,255,.28);transition:transform .2s ease,box-shadow .2s ease}
+.shop-footer-share:hover{transform:translateY(-1px);box-shadow:0 12px 22px rgba(0,123,255,.34)}
+.shop-footer-share:active{transform:scale(.98)}
+body.ps4-detail-open .shop-footer{display:none!important}
+
 /* توهج خفيف في خلفية الصفحة (ثابت مع التمرير) يدّي عمق بدل اللون السادة */
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(115% 62% at 50% -12%,var(--glow-a),transparent 72%),radial-gradient(75% 48% at 88% 108%,var(--glow-b),transparent 74%);background-repeat:no-repeat}
 
@@ -333,6 +347,15 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
         <!-- تُنشأ بطاقات الألعاب تلقائياً من games-data.js -->
         <div class="no-results" id="noResults">عذراً، لم يتم العثور على أي نتائج مطابقة لبحثك.</div>
     </main>
+
+    <footer class="shop-footer" id="shopFooter">
+        <div class="shop-footer-inner">
+            <div class="shop-footer-name">سيبر بطرس</div>
+            <div class="shop-footer-address">بيلا شارع استديو باريس بجوار مجيره الزوغبى القديمة</div>
+            <a class="shop-footer-phone" href="https://wa.me/201022571269" target="_blank" rel="noopener">📞 01022571269</a>
+            <button type="button" class="shop-footer-share" id="shopFooterShare">📤 شارك الكتالوج</button>
+        </div>
+    </footer>
 
     <a href="https://wa.me/201022571269" class="whatsapp-float" target="_blank" title="تواصل عبر واتساب">💬</a>
 
@@ -799,6 +822,29 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
      cards.forEach((c, i) => { c.style.transitionDelay = (Math.min(i % 5, 4) * 55) + 'ms'; io.observe(c); });
    }
  }
+})();
+</script>
+<script>
+/* زر مشاركة الكتالوج */
+(()=>{
+ const btn=document.getElementById('shopFooterShare');
+ if(!btn) return;
+ const label=btn.textContent;
+ btn.addEventListener('click',async()=>{
+  const url=location.origin+location.pathname.replace(/index\.html$/,'');
+  const data={title:document.title,text:'كتالوج ألعاب PS4',url:url};
+  if(navigator.share){
+   try{ await navigator.share(data); return; }
+   catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  try{
+   await navigator.clipboard.writeText(url);
+   btn.textContent='✅ اتنسخ رابط الكتالوج';
+   setTimeout(()=>{btn.textContent=label;},2200);
+  }catch(e){
+   window.open('https://wa.me/?text='+encodeURIComponent(data.text+' '+url),'_blank','noopener');
+  }
+ });
 })();
 </script>
 </body>
