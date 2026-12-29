@@ -3,7 +3,7 @@ const GAMES = [
   {
     "id": 1,
     "title": "Ghost of Tsushima Director's Cut",
-    "cover": "assets/covers/cover-1.jpg",
+    "cover": "assets/covers/c1.webp",
     "badge": "مترجمة",
     "description": "لعبة مغامرات وعالم مفتوح، بتعيش فيها قصة محارب ساموراي بيدافع عن جزيرته ضد الغزو. فيها قتال بالسيوف واستكشاف وعالم جميل",
     "videos": [
@@ -28,7 +28,7 @@ const GAMES = [
   {
     "id": 2,
     "title": "It Takes Two",
-    "cover": "assets/covers/cover-2.jpg",
+    "cover": "assets/covers/c2.webp",
     "badge": "مترجمة",
     "description": "مغامرة تعاونية ممتعة لشخصين، بتلعب فيها بشخصيتين لازم يساعدوا بعض عشان يتجاوزوا التحديات ويحلوا الألغاز. كل مرحلة فيها أفكار جديدة ومواقف مضحكة ومفاجآت، ودي من أجمل الألعاب اللي ممكن تلعبها مع صاحبك أو حد من عيلتك.",
     "videos": [
@@ -53,7 +53,7 @@ const GAMES = [
   {
     "id": 3,
     "title": "Need.for.Speed",
-    "cover": "assets/covers/cover-3.jpg",
+    "cover": "assets/covers/c3.webp",
     "description": "لو بتحب السرعة والعربيات، هتعيش أجواء سباقات شوارع مليانة حماس ومطاردات مع الشرطة. اختار عربيتك، وعدّل شكلها وأداءها على مزاجك، ونافس في سباقات بالنهار والليل وسط مدينة مفتوحة مليانة تحديات.",
     "videos": [
       "https://youtu.be/YLMAvMZlCMY?si=ay2kgT6mCSSANY6i"
@@ -62,9 +62,9 @@ const GAMES = [
       "assets/screens/g3-1.webp",
       "assets/screens/g3-2.webp"
     ,
-      "assets/screens/g3-3.jpg",
-      "assets/screens/g3-4.jpg",
-      "assets/screens/g3-5.jpg"
+      "assets/screens/s3-3.webp",
+      "assets/screens/s3-4.webp",
+      "assets/screens/s3-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -77,7 +77,7 @@ const GAMES = [
   {
     "id": 4,
     "title": "Road Redemption",
-    "cover": "assets/covers/cover-4.jpg",
+    "cover": "assets/covers/c4.webp",
     "description": "سباقات موتوسيكلات مليانة أكشن وقتال على الطريق، مش مجرد سباق عادي. هتسابق منافسين شرسين وتستخدم أسلحة مختلفة عشان تتغلب عليهم، وتطوّر شخصيتك وموتوسيكلاتك مع كل تحدي جديد.",
     "videos": [
       "https://youtu.be/ZDquuLDnRv4?si=wEQd1cqwVU7sg810"
@@ -86,9 +86,9 @@ const GAMES = [
       "assets/screens/g4-1.webp",
       "assets/screens/g4-2.webp"
     ,
-      "assets/screens/g4-3.jpg",
-      "assets/screens/g4-4.jpg",
-      "assets/screens/g4-5.jpg"
+      "assets/screens/s4-3.webp",
+      "assets/screens/s4-4.webp",
+      "assets/screens/s4-5.webp"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -102,7 +102,7 @@ const GAMES = [
   {
     "id": 5,
     "title": "Rocket League",
-    "cover": "assets/covers/cover-5.jpg",
+    "cover": "assets/covers/c5.webp",
     "description": "تخيل تلعب كورة قدم، لكن بدل اللاعبين فيه عربيات سريعة بتطير وتقفز في الهوا! لعبة رياضية ممتعة بتجمع بين القيادة والمهارة والمنافسة، وتقدر تتحدى أصحابك في ماتشات سريعة مليانة أهداف وحركات مجنونة.",
     "videos": [
       "https://youtu.be/NC82dWrFqCE?si=6SnN81ubSCNnT1YJ"
@@ -111,9 +111,9 @@ const GAMES = [
       "assets/screens/g5-1.webp",
       "assets/screens/g5-2.webp"
     ,
-      "assets/screens/g5-3.jpg",
-      "assets/screens/g5-4.jpg",
-      "assets/screens/g5-5.jpg"
+      "assets/screens/s5-3.webp",
+      "assets/screens/s5-4.webp",
+      "assets/screens/s5-5.webp"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -127,7 +127,7 @@ const GAMES = [
   {
     "id": 6,
     "title": "Stray",
-    "cover": "assets/covers/cover-6.jpg",
+    "cover": "assets/covers/c6.webp",
     "description": "مغامرة مختلفة بتتحكم فيها في قطة ضايعة وسط مدينة غامضة مليانة روبوتات وأسرار. هتستكشف الشوارع والأسطح، وتحل الألغاز، وتحاول تلاقي طريق الرجوع لعالمك. تجربة هادية ومميزة بقصة جميلة وتفاصيل بصرية رائعة.",
     "videos": [
       "https://youtu.be/Rda52S3Jah8?si=SdKkkWmgfJc5nEJ-"
@@ -136,9 +136,9 @@ const GAMES = [
       "assets/screens/g6-1.webp",
       "assets/screens/g6-2.webp"
     ,
-      "assets/screens/g6-3.jpg",
-      "assets/screens/g6-4.jpg",
-      "assets/screens/g6-5.jpg"
+      "assets/screens/s6-3.webp",
+      "assets/screens/s6-4.webp",
+      "assets/screens/s6-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -151,7 +151,7 @@ const GAMES = [
   {
     "id": 7,
     "title": "UNCHARTED THE LOST LEGACY",
-    "cover": "assets/covers/cover-7.jpg",
+    "cover": "assets/covers/c7.webp",
     "description": "مغامرة سينمائية مليانة أكشن واستكشاف، بتسافر فيها وسط آثار ومعابد قديمة بحثًا عن كنز أسطوري. هتواجه أعداء، وتحل ألغاز، وتدخل مطاردات ومواقف خطيرة، وسط مناظر طبيعية رائعة وأحداث مشوقة من البداية للنهاية.",
     "videos": [
       "https://youtu.be/i8qzBkHjk_0?si=YUjv7EfmF3xcRYL2"
@@ -160,9 +160,9 @@ const GAMES = [
       "assets/screens/g7-1.webp",
       "assets/screens/g7-2.webp"
     ,
-      "assets/screens/g7-3.jpg",
-      "assets/screens/g7-4.jpg",
-      "assets/screens/g7-5.jpg"
+      "assets/screens/s7-3.webp",
+      "assets/screens/s7-4.webp",
+      "assets/screens/s7-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -175,7 +175,7 @@ const GAMES = [
   {
     "id": 8,
     "title": "World.War-Z",
-    "cover": "assets/covers/cover-8.jpg",
+    "cover": "assets/covers/c8.webp",
     "description": "استعد لمواجهة جيوش ضخمة من الزومبي في معارك مليانة إثارة وتوتر. اختار أسلحتك وتعاون مع فريقك عشان تنجو من الهجمات وتكمل المهمات في أماكن مختلفة حول العالم. لعبة أكشن سريعة لمحبي الزومبي والتحديات الجماعية.",
     "videos": [
       "https://youtu.be/d3ciw_v7MF0?si=HhVKbfQLmCJMB0pu"
@@ -184,9 +184,9 @@ const GAMES = [
       "assets/screens/g8-1.webp",
       "assets/screens/g8-2.webp"
     ,
-      "assets/screens/g8-3.jpg",
-      "assets/screens/g8-4.jpg",
-      "assets/screens/g8-5.jpg"
+      "assets/screens/s8-3.webp",
+      "assets/screens/s8-4.webp",
+      "assets/screens/s8-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -199,7 +199,7 @@ const GAMES = [
   {
     "id": 9,
     "title": "wwe 25",
-    "cover": "assets/covers/cover-9.jpg",
+    "cover": "assets/covers/c9.webp",
     "badge": "مترجمة",
     "description": "ادخل عالم المصارعة الحرة وعيش أجواء WWE مع مجموعة كبيرة من النجوم والمصارعين. نفّذ الضربات والحركات القاضية، ونافس على البطولات، والعب ضد أصحابك في مواجهات مليانة حماس ومتعة داخل الحلبة.",
     "videos": [
@@ -209,9 +209,9 @@ const GAMES = [
       "assets/screens/g9-1.webp",
       "assets/screens/g9-2.webp"
     ,
-      "assets/screens/g9-3.jpg",
-      "assets/screens/g9-4.jpg",
-      "assets/screens/g9-5.jpg"
+      "assets/screens/s9-3.webp",
+      "assets/screens/s9-4.webp",
+      "assets/screens/s9-5.webp"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -224,7 +224,7 @@ const GAMES = [
   {
     "id": 10,
     "title": "بيس 19",
-    "cover": "assets/covers/cover-10.jpg",
+    "cover": "assets/covers/c10.webp",
     "badge": "مترجمة",
     "description": "عيش متعة كرة القدم بأسلوب لعب سلس وحركات واقعية للاعبين، وادخل مباريات مليانة منافسة وحماس. اختار فريقك المفضل، وحط خطتك، واستمتع بالتمريرات والتسديدات والمراوغات في تجربة كروية مناسبة لجلسات اللعب مع أصحابك.",
     "videos": [
@@ -234,9 +234,9 @@ const GAMES = [
       "assets/screens/g10-1.webp",
       "assets/screens/g10-2.webp"
     ,
-      "assets/screens/g10-3.jpg",
-      "assets/screens/g10-4.jpg",
-      "assets/screens/g10-5.jpg"
+      "assets/screens/s10-3.webp",
+      "assets/screens/s10-4.webp",
+      "assets/screens/s10-5.webp"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -250,14 +250,14 @@ const GAMES = [
   {
     "id": 11,
     "title": "بيس 26",
-    "cover": "assets/covers/cover-11.jpg",
+    "cover": "assets/covers/c11.webp",
     "badge": "مترجمة",
     "description": "استمتع بأجواء كرة القدم في نسخة بيس 2026 الموجودة بالكتالوج، وخوض مباريات قوية مع أصحابك. اختار فريقك، وظبط تشكيلتك، ونافس في ماتشات مليانة مهارات وأهداف وحماس لحد آخر دقيقة.",
     "videos": [
       "https://youtu.be/q565g_CVfhw?si=3OiAm-Ny_TCIlMNC&t=15"
     ],
     "images": [
-      "assets/shots/11-1.jpg"
+      "assets/shots/p11-1.webp"
     ],
     "highlights": [
       "الأكثر طلبًا"
@@ -270,14 +270,14 @@ const GAMES = [
   {
     "id": 12,
     "title": "بيس 27",
-    "cover": "assets/covers/cover-12.jpg",
+    "cover": "assets/covers/c12.webp",
     "badge": "مترجمة",
     "description": "منافسة كروية وحماس مستمر مع نسخة بيس 2027 الموجودة بالكتالوج. اختار فريقك المفضل، وجهّز خطتك، وادخل تحديات ومباريات ضد أصحابك عشان تثبت مين الأفضل في الملعب.",
     "videos": [
       "https://youtu.be/Nn3VVL3kKI4?si=n6StcqQM9o-cC8A3&t=16"
     ],
     "images": [
-      "assets/shots/12-1.jpg"
+      "assets/shots/p12-1.webp"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -291,7 +291,7 @@ const GAMES = [
   {
     "id": 13,
     "title": "تكن",
-    "cover": "assets/covers/cover-13.jpg",
+    "cover": "assets/covers/c13.webp",
     "badge": "مترجمة",
     "description": "لعبة قتال ومواجهات مباشرة بتجمع شخصيات متنوعة، وكل شخصية ليها أسلوبها الخاص وحركاتها القوية. اتعلم الكومبوهات، ونفّذ الضربات المميزة، وتحدى أصحابك في جولات مليانة سرعة وتركيز وتنافس.",
     "videos": [
@@ -301,9 +301,9 @@ const GAMES = [
       "assets/screens/g13-1.webp",
       "assets/screens/g13-2.webp"
     ,
-      "assets/screens/g13-3.jpg",
-      "assets/screens/g13-4.jpg",
-      "assets/screens/g13-5.jpg"
+      "assets/screens/s13-3.webp",
+      "assets/screens/s13-4.webp",
+      "assets/screens/s13-5.webp"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -316,7 +316,7 @@ const GAMES = [
   {
     "id": 14,
     "title": "جاتا",
-    "cover": "assets/covers/cover-14.jpg",
+    "cover": "assets/covers/c14.webp",
     "description": "ادخل عالم مفتوح ضخم مليان مغامرات ومهمات ومطاردات بالعربيات. عيش قصص ثلاث شخصيات مختلفة، واستكشف مدينة لوس سانتوس، وجرّب القيادة والأكشن والأنشطة المتنوعة في واحدة من أشهر ألعاب العالم المفتوح.",
     "videos": [
       "https://youtu.be/hBvMSP7cI-Q?si=KzBChjP0p1IH38NZ"
@@ -339,7 +339,7 @@ const GAMES = [
   {
     "id": 15,
     "title": "سبايدر مان",
-    "cover": "assets/covers/cover-15.jpg",
+    "cover": "assets/covers/c15.webp",
     "badge": "مترجمة",
     "description": "عيش تجربة سبايدر مان الحقيقية وانت بتتأرجح بين ناطحات السحاب في نيويورك. واجه المجرمين والأشرار، واستخدم قدراتك الخارقة في القتال والتنقل، واستمتع بقصة مشوقة وعالم مفتوح مليان مهمات وتحديات.",
     "videos": [
@@ -351,7 +351,7 @@ const GAMES = [
       "assets/screens/g15-3.webp",
       "assets/screens/g15-4.webp"
     ,
-      "assets/screens/g15-5.jpg"
+      "assets/screens/s15-5.webp"
     ],
     "highlights": [
       "الأكثر طلبًا"
@@ -364,7 +364,7 @@ const GAMES = [
   {
     "id": 16,
     "title": "فيفا 26",
-    "cover": "assets/covers/cover-16.jpg",
+    "cover": "assets/covers/c16.webp",
     "badge": "مترجمة",
     "description": "استمتع بمنافسات كرة القدم مع نسخة فيفا 26 الموجودة بالكتالوج. اختار فريقك المفضل، ونظّم تشكيلتك، وادخل مباريات ضد أصحابك مليانة تسديدات ومراوغات وأهداف، وعيش أجواء المنافسة لحد صافرة النهاية.",
     "videos": [
@@ -376,7 +376,7 @@ const GAMES = [
       "assets/screens/g16-3.webp",
       "assets/screens/g16-4.webp"
     ,
-      "assets/screens/g16-5.jpg"
+      "assets/screens/s16-5.webp"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -390,7 +390,7 @@ const GAMES = [
   {
     "id": 17,
     "title": "فيفا 27",
-    "cover": "assets/covers/cover-17.jpg",
+    "cover": "assets/covers/c17.webp",
     "badge": "مترجمة",
     "description": "لو بتحب التحدي الكروي، استمتع بنسخة فيفا 27 الموجودة بالكتالوج. العب بفريقك المفضل، وجرّب الخطط المختلفة، وتحدى أصحابك في مباريات حماسية تحدد فيها مين ملك الملعب.",
     "videos": [
@@ -400,9 +400,9 @@ const GAMES = [
       "assets/screens/g17-1.webp",
       "assets/screens/g17-2.webp"
     ,
-      "assets/screens/g17-3.jpg",
-      "assets/screens/g17-4.jpg",
-      "assets/screens/g17-5.jpg"
+      "assets/screens/s17-3.webp",
+      "assets/screens/s17-4.webp",
+      "assets/screens/s17-5.webp"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -416,7 +416,7 @@ const GAMES = [
   {
     "id": 18,
     "title": "كراش",
-    "cover": "assets/covers/cover-18.jpg",
+    "cover": "assets/covers/c18.webp",
     "badge": "مترجمة",
     "description": "مغامرات مليانة جري وقفز وتحديات مع شخصية كراش المحبوبة. عدّي العقبات، واجمع المكافآت، وواجه الأعداء في مراحل ملونة وممتعة، لكن خلي بالك لأن كل مرحلة محتاجة سرعة وتركيز وتوقيت مضبوط.",
     "videos": [
@@ -441,7 +441,7 @@ const GAMES = [
   {
     "id": 19,
     "title": "كولف ديوتي بلاك اوبس 3",
-    "cover": "assets/covers/cover-19.jpg",
+    "cover": "assets/covers/c19.webp",
     "description": "ادخل معارك مستقبلية مليانة أكشن وأسلحة متطورة ومواجهات نارية. خوض مهمات قتالية مشوقة، وواجه الأعداء باستخدام قدرات وتقنيات مختلفة، واستمتع بأجواء الحرب السريعة اللي بتحتاج تركيز ورد فعل قوي.",
     "videos": [
       "https://youtu.be/qAUYNIDEJ6o?si=0gviHoknkT0Puyh2"
@@ -450,9 +450,9 @@ const GAMES = [
       "assets/screens/g19-1.webp",
       "assets/screens/g19-2.webp"
     ,
-      "assets/screens/g19-3.jpg",
-      "assets/screens/g19-4.jpg",
-      "assets/screens/g19-5.jpg"
+      "assets/screens/s19-3.webp",
+      "assets/screens/s19-4.webp",
+      "assets/screens/s19-5.webp"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -466,7 +466,7 @@ const GAMES = [
   {
     "id": 20,
     "title": "كولف ديوتي بلاك اوبس 4",
-    "cover": "assets/covers/cover-20.jpg",
+    "cover": "assets/covers/c20.webp",
     "description": "تجربة تصويب مليانة معارك سريعة ومنافسات قوية، مع شخصيات وأسلحة وأساليب قتال متنوعة. ادخل مواجهات جماعية، وجرّب طور الزومبي، واختبر مهاراتك في التصويب والتخطيط وسط أجواء أكشن مستمرة.",
     "videos": [
       "https://youtu.be/sH7nfJmPWek?si=8OEfqYJazPgop2A4"
@@ -489,7 +489,7 @@ const GAMES = [
   {
     "id": 21,
     "title": "مورتال كومبات",
-    "cover": "assets/covers/cover-21.jpg",
+    "cover": "assets/covers/c21.webp",
     "description": "استعد لمواجهات قتالية قوية بين شخصيات أسطورية، كل واحدة ليها قدرات وحركات خاصة. نفّذ الكومبوهات والضربات القاضية، وتحدى أصحابك في جولات مليانة إثارة، واثبت مين الأقوى في ساحة القتال.",
     "videos": [
       "https://youtu.be/U_-tQDcslk8?si=J3Xbxk8wMCcyLiuu&t=134"
@@ -513,7 +513,7 @@ const GAMES = [
   {
     "id": 22,
     "title": "Naruto.Shippuden.Ultimate.Ninja.Storm.4",
-    "cover": "assets/covers/cover-22.jpg",
+    "cover": "assets/covers/c22.webp",
     "badge": "مترجمة",
     "description": "ادخل عالم ناروتو وعيش أشهر المعارك بين شخصيات الأنمي المحبوبة. استخدم تقنيات النينجا والهجمات الخاصة، وواجه خصومك في قتالات سريعة ومليانة مؤثرات بصرية، واستمتع بلحظات مميزة من قصة ناروتو شيبودن.",
     "videos": [
@@ -523,9 +523,9 @@ const GAMES = [
       "assets/screens/g22-1.webp",
       "assets/screens/g22-2.webp"
     ,
-      "assets/screens/g22-3.jpg",
-      "assets/screens/g22-4.jpg",
-      "assets/screens/g22-5.jpg"
+      "assets/screens/s22-3.webp",
+      "assets/screens/s22-4.webp",
+      "assets/screens/s22-5.webp"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -538,7 +538,7 @@ const GAMES = [
   {
     "id": 23,
     "title": "car mechanic simulator",
-    "cover": "assets/covers/cover-23.jpg",
+    "cover": "assets/covers/c23.webp",
     "badge": "مترجمة",
     "description": "لو بتحب العربيات والميكانيكا، اللعبة دي هتخليك تدير ورشتك بنفسك. استقبل العربيات، واكتشف الأعطال، وفكّ وركّب قطع الغيار، وصلّح المحركات، وطوّر ورشتك مع كل شغلانة جديدة في تجربة محاكاة مليانة تفاصيل.",
     "videos": [
@@ -548,9 +548,9 @@ const GAMES = [
       "assets/screens/g23-1.webp",
       "assets/screens/g23-2.webp"
     ,
-      "assets/screens/g23-3.jpg",
-      "assets/screens/g23-4.jpg",
-      "assets/screens/g23-5.jpg"
+      "assets/screens/s23-3.webp",
+      "assets/screens/s23-4.webp",
+      "assets/screens/s23-5.webp"
     ],
     "genre": "محاكاة – سيارات – ميكانيكا",
     "players": "1",
@@ -560,7 +560,7 @@ const GAMES = [
   {
     "id": 24,
     "title": "Dynamic Days Gone",
-    "cover": "assets/covers/cover-24.jpg",
+    "cover": "assets/covers/c24.webp",
     "description": "مغامرة بقاء وعالم مفتوح بعد انتشار وباء حوّل أعداد ضخمة من البشر لمخلوقات خطيرة. هتلعب بشخصية راكب موتوسيكل بيحاول ينجو وسط عالم قاسي، وتواجه جحافل من المصابين، وتستكشف الأماكن المهجورة وتطور أسلحتك وموتوسيكلِك.",
     "videos": [
       "https://www.youtube.com/watch?v=6jXCLPB-EYY"
@@ -580,7 +580,7 @@ const GAMES = [
   {
     "id": 25,
     "title": "Red.Dead.Redemption 1",
-    "cover": "assets/covers/cover-25.jpg",
+    "cover": "assets/covers/c25.webp",
     "description": "عيش حياة الغرب الأمريكي القديم في مغامرة مليانة مطاردات ومعارك بالمسدسات وركوب الخيل. هتدخل قصة جون مارستون، الخارج عن القانون سابقًا، وتتنقل بين المدن والصحاري وتواجه عصابات خطيرة في عالم مفتوح مليان أحداث.",
     "videos": [
       "https://youtu.be/jbi2Hqmcyq8?si=_ApXneZHg5g20uDJ"
@@ -589,9 +589,9 @@ const GAMES = [
       "assets/screens/g25-1.webp",
       "assets/screens/g25-2.webp"
     ,
-      "assets/screens/g25-3.jpg",
-      "assets/screens/g25-4.jpg",
-      "assets/screens/g25-5.jpg"
+      "assets/screens/s25-3.webp",
+      "assets/screens/s25-4.webp",
+      "assets/screens/s25-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -604,7 +604,7 @@ const GAMES = [
   {
     "id": 26,
     "title": "Red.Dead.Redemption 2",
-    "cover": "assets/covers/cover-26.jpg",
+    "cover": "assets/covers/c26.webp",
     "description": "واحدة من أروع تجارب العالم المفتوح، بتعيش فيها حياة آرثر مورجان وسط عصابة في الغرب الأمريكي. استكشف الجبال والغابات والمدن، واركب الخيل، وادخل معارك ومطاردات، واستمتع بقصة قوية وعالم مليان تفاصيل واقعية.",
     "videos": [
       "https://youtu.be/ASAJfbLILg8?si=VDvC3TdemMdC2Hqb"
@@ -613,9 +613,9 @@ const GAMES = [
       "assets/screens/g26-1.webp",
       "assets/screens/g26-2.webp"
     ,
-      "assets/screens/g26-3.jpg",
-      "assets/screens/g26-4.jpg",
-      "assets/screens/g26-5.jpg"
+      "assets/screens/s26-3.webp",
+      "assets/screens/s26-4.webp",
+      "assets/screens/s26-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -628,7 +628,7 @@ const GAMES = [
   {
     "id": 27,
     "title": "toy story 3",
-    "cover": "assets/covers/cover-27.jpg",
+    "cover": "assets/covers/c27.webp",
     "description": "انطلق في مغامرة ممتعة مع وودي وباز وشخصيات توي ستوري المحبوبة. استكشف الأماكن المختلفة، وحل الألغاز، واجمع العناصر، وعيش أجواء الفيلم في لعبة خفيفة ومسلية مناسبة للأطفال ومحبي عالم ديزني وبيكسار.",
     "videos": [
       "https://www.youtube.com/watch?v=tOXtX605qIc"
@@ -637,9 +637,9 @@ const GAMES = [
       "assets/screens/g27-1.webp",
       "assets/screens/g27-2.webp"
     ,
-      "assets/screens/g27-3.jpg",
-      "assets/screens/g27-4.jpg",
-      "assets/screens/g27-5.jpg"
+      "assets/screens/s27-3.webp",
+      "assets/screens/s27-4.webp",
+      "assets/screens/s27-5.webp"
     ],
     "genre": "مغامرات – منصات – عائلية",
     "players": "1",
@@ -649,7 +649,7 @@ const GAMES = [
   {
     "id": 28,
     "title": "Neighbours Back From Hell",
-    "cover": "assets/covers/cover-28.jpg",
+    "cover": "assets/covers/c28.webp",
     "badge": "مترجمة",
     "description": "لعبة كوميدية بتعتمد على الذكاء والمقالب، وهدفك إنك تعمل مقالب مضحكة لجارك من غير ما يمسكك. استخدم الأدوات الموجودة في البيت، وخطط لتحركاتك، واستخبى في الوقت المناسب عشان تنفذ أكبر عدد من المقالب وتعدّي المراحل.",
     "videos": [
@@ -659,9 +659,9 @@ const GAMES = [
       "assets/screens/g28-1.webp",
       "assets/screens/g28-2.webp"
     ,
-      "assets/screens/g28-3.jpg",
-      "assets/screens/g28-4.jpg",
-      "assets/screens/g28-5.jpg"
+      "assets/screens/s28-3.webp",
+      "assets/screens/s28-4.webp",
+      "assets/screens/s28-5.webp"
     ],
     "genre": "كوميديا – ألغاز – تخطيط",
     "players": "1",
@@ -671,7 +671,7 @@ const GAMES = [
   {
     "id": 29,
     "title": "Assassin’s Creed IV - Black Flag",
-    "cover": "assets/covers/cover-29.jpg",
+    "cover": "assets/covers/c29.webp",
     "description": "عيش حياة القراصنة في عالم مفتوح وسط البحار والجزر الاستوائية. قُد سفينتك، وادخل معارك بحرية، واستكشف الجزر والكنوز، وخوض مغامرات البطل إدوارد كينواي في واحدة من أجمل تجارب القتال والاستكشاف البحري.",
     "videos": [
       "https://youtu.be/wIhHSDt03WM?si=96nhSaj73KmQCfU2"
@@ -680,9 +680,9 @@ const GAMES = [
       "assets/screens/g29-1.webp",
       "assets/screens/g29-2.webp"
     ,
-      "assets/screens/g29-3.jpg",
-      "assets/screens/g29-4.jpg",
-      "assets/screens/g29-5.jpg"
+      "assets/screens/s29-3.webp",
+      "assets/screens/s29-4.webp",
+      "assets/screens/s29-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -695,7 +695,7 @@ const GAMES = [
   {
     "id": 30,
     "title": "Assassins Creed Mirage",
-    "cover": "assets/covers/cover-30.jpg",
+    "cover": "assets/covers/c30.webp",
     "description": "ارجع لأجواء بغداد القديمة في مغامرة مليانة أسرار وتخفي واغتيالات. العب بشخصية باسم، واتنقل فوق أسطح المباني وبين الأسواق والشوارع، ونفّذ مهماتك بذكاء وسرعة، واكتشف قصة مشوقة وسط عالم تاريخي مليان تفاصيل.",
     "videos": [
       "https://youtu.be/PPoU4EFeVEI?si=_r0Qw59zEVe4AwSN",
@@ -706,8 +706,8 @@ const GAMES = [
       "assets/screens/g30-2.webp",
       "assets/screens/g30-3.webp"
     ,
-      "assets/screens/g30-4.jpg",
-      "assets/screens/g30-5.jpg"
+      "assets/screens/s30-4.webp",
+      "assets/screens/s30-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -720,7 +720,7 @@ const GAMES = [
   {
     "id": 31,
     "title": "Assassin's Creed Origins",
-    "cover": "assets/covers/cover-31.jpg",
+    "cover": "assets/covers/c31.webp",
     "description": "سافر لزمن مصر القديمة وعيش مغامرة وسط الأهرامات والمعابد والصحاري والمدن التاريخية. العب بشخصية بايك، واكتشف أسرار قصة مليانة أحداث، وخوض معارك ضد الأعداء، واستكشف عالم مفتوح ضخم مستوحى من الحضارة المصرية.",
     "videos": [
       "https://youtu.be/L8CQnwqFhJ8?si=Hgw8k6V10jc_B3IR"
@@ -729,9 +729,9 @@ const GAMES = [
       "assets/screens/g31-1.webp",
       "assets/screens/g31-2.webp"
     ,
-      "assets/screens/g31-3.jpg",
-      "assets/screens/g31-4.jpg",
-      "assets/screens/g31-5.jpg"
+      "assets/screens/s31-3.webp",
+      "assets/screens/s31-4.webp",
+      "assets/screens/s31-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -744,7 +744,7 @@ const GAMES = [
   {
     "id": 32,
     "title": "A Way Out",
-    "cover": "assets/covers/cover-32.jpg",
+    "cover": "assets/covers/c32.webp",
     "badge": "مترجمة",
     "description": "مغامرة تعاونية لشخصين بتبدأ بمحاولة هروب جريئة من السجن، وبعدها بتتحول لرحلة مليانة مطاردات وأكشن ومواقف غير متوقعة. كل لاعب بيتحكم في شخصية مختلفة، ولازم تتعاونوا مع بعض عشان تتجاوزوا العقبات وتكملوا القصة للنهاية.",
     "videos": [
@@ -754,9 +754,9 @@ const GAMES = [
       "assets/screens/g32-1.webp",
       "assets/screens/g32-2.webp"
     ,
-      "assets/screens/g32-3.jpg",
-      "assets/screens/g32-4.jpg",
-      "assets/screens/g32-5.jpg"
+      "assets/screens/s32-3.webp",
+      "assets/screens/s32-4.webp",
+      "assets/screens/s32-5.webp"
     ],
     "highlights": [
       "مناسبة لشخصين"
@@ -769,7 +769,7 @@ const GAMES = [
   {
     "id": 33,
     "title": "Fortnite",
-    "cover": "assets/covers/cover-33.jpg",
+    "cover": "assets/covers/c33.webp",
     "description": "ادخل عالم Fortnite وعيش أجواء الباتل رويال المليانة أكشن ومغامرات. انزل ساحة المعركة، واجمع الأسلحة والمعدات، وابنِ دفاعاتك، وواجه المنافسين عشان تكون آخر لاعب صامد. لعبة مليانة تحديات ومفاجآت، تقدر تستمتع فيها بمواجهات حماسية لوحدك أو مع أصحابك.",
     "videos": [
       "https://youtu.be/NylPGoNlGvc?si=wJUaBPYWQEf_4NAP"
@@ -778,9 +778,9 @@ const GAMES = [
       "assets/screens/g33-1.webp",
       "assets/screens/g33-2.webp"
     ,
-      "assets/screens/g33-1.jpg",
-      "assets/screens/g33-2.jpg",
-      "assets/screens/g33-3.jpg"
+      "assets/screens/s33-3.webp",
+      "assets/screens/s33-4.webp",
+      "assets/screens/s33-5.webp"
     ],
     "highlights": [
       "مميزة"
@@ -793,7 +793,7 @@ const GAMES = [
   {
     "id": 34,
     "title": "Truck Driver",
-    "cover": "assets/covers/cover-34.jpg",
+    "cover": "assets/covers/c34.webp",
     "badge": "مترجمة",
     "description": "عيش تجربة قيادة الشاحنات العملاقة في عالم مليان بالطرق والتحديات! ابدأ مشوارك كسائق شاحنات محترف، واستلم مهام نقل البضائع وتوصيل الشحنات بين أماكن مختلفة، واتعلم إزاي تتحكم في شاحنتك وتتغلب على صعوبات الطريق. طوّر شاحنتك وحسّن أداءها، واكتشف متعة القيادة الواقعية في تجربة محاكاة مناسبة لكل عشاق الشاحنات والسواقة.",
     "videos": [
@@ -803,9 +803,9 @@ const GAMES = [
       "assets/screens/g34-1.webp",
       "assets/screens/g34-2.webp"
     ,
-      "assets/screens/g34-3.jpg",
-      "assets/screens/g34-4.jpg",
-      "assets/screens/g34-5.jpg"
+      "assets/screens/s34-3.webp",
+      "assets/screens/s34-4.webp",
+      "assets/screens/s34-5.webp"
     ],
     "highlights": [
       "جديدة"
@@ -818,7 +818,7 @@ const GAMES = [
   {
     "id": 35,
     "title": "naruto x Boruto Ultimate",
-    "cover": "assets/covers/cover-35.jpg",
+    "cover": "assets/covers/c35.webp",
     "badge": "مترجمة",
     "description": "لعبة قتال وأكشن حماسية تجمع بين شخصيات أنمي ناروتو وبوروتو. وتضم أكبر عدد من الشخصيات القابلة للعب في سلسلة Ultimate Ninja STORM، بالإضافة إلى طور قصة مميز يغطي أبرز أحداث قصة ناروتو وساسكي وطور قصة خاص وجديد كلياً لـ بوروتو.",
     "videos": [
@@ -830,7 +830,7 @@ const GAMES = [
       "assets/screens/g35-3.webp",
       "assets/screens/g35-4.webp"
     ,
-      "assets/screens/g35-5.jpg"
+      "assets/screens/s35-5.webp"
     ],
     "highlights": [
       "الأكثر طلبًا",
@@ -844,7 +844,7 @@ const GAMES = [
   {
     "id": 36,
     "title": "UNCHARTED_4",
-    "cover": "assets/covers/cover-36.jpg",
+    "cover": "assets/covers/c36.webp",
     "badge": "مترجمة",
     "description": "",
     "videos": [
@@ -868,18 +868,18 @@ const GAMES = [
   {
     "id": 38,
     "title": "God of War Ragnarök",
-    "cover": "assets/covers/cover-38.jpg",
+    "cover": "assets/covers/c38.webp",
     "badge": "مترجمة",
     "description": "كمّل رحلة كريتوس وابنه أتريوس في عالم الأساطير الإسكندنافية وسط معارك ضخمة وزعماء أسطوريين. لعبة أكشن ومغامرات بقصة قوية وجرافيك مبهر، وفيها مطاردات وتحديات كتير لحد نهاية الراجناروك.",
     "videos": [
       "https://www.youtube.com/watch?v=g1wr0DfV73E"
     ],
     "images": [
-      "assets/shots/38-1.jpg",
-      "assets/shots/38-2.jpg",
-      "assets/shots/38-3.jpg",
-      "assets/shots/38-4.jpg",
-      "assets/shots/38-5.jpg"
+      "assets/shots/p38-1.webp",
+      "assets/shots/p38-2.webp",
+      "assets/shots/p38-3.webp",
+      "assets/shots/p38-4.webp",
+      "assets/shots/p38-5.webp"
     ],
     "highlights": [
       "جديدة"
@@ -892,17 +892,17 @@ const GAMES = [
   {
     "id": 39,
     "title": "Blur",
-    "cover": "assets/covers/cover-39.jpg",
+    "cover": "assets/covers/c39.webp",
     "description": "لعبة سباق سيارات بأسلوب أركيد، بتجمع سرعة العربيات مع أسلحة وقدرات خاصة بتستخدمها ضد المنافسين. سباقات سريعة في شوارع مدن حقيقية، وأكثر من ٥٠ عربية، وتقدر تلعب مع أصحابك على نفس الجهاز بأربع لاعبين.",
     "videos": [
       "https://www.youtube.com/watch?v=yBDLMzwMAdc"
     ],
     "images": [
-      "assets/shots/39-1.jpg",
-      "assets/shots/39-2.jpg",
-      "assets/shots/39-3.jpg",
-      "assets/shots/39-4.jpg",
-      "assets/shots/39-5.jpg"
+      "assets/shots/p39-1.webp",
+      "assets/shots/p39-2.webp",
+      "assets/shots/p39-3.webp",
+      "assets/shots/p39-4.webp",
+      "assets/shots/p39-5.webp"
     ],
     "highlights": [
       "جديدة"
@@ -915,17 +915,17 @@ const GAMES = [
   {
     "id": 40,
     "title": "Tina's Toy Factory",
-    "cover": "assets/covers/cover-40.jpg",
+    "cover": "assets/covers/c40.webp",
     "description": "لعبة ألغاز من نوع مطابقة الثلاث قطع، بتفك صناديق وتجمع أجزاء اللعب وتكوّن منها ألعاب كاملة. فيها أدوات مساعدة زي الفرشاة وخلط اللوح والونش، وتقدر تلعبها لوحدك أو مع حد على نفس الجهاز.",
     "videos": [
       "https://www.youtube.com/watch?v=XfPE8S3ppSM"
     ],
     "images": [
-      "assets/shots/40-1.jpg",
-      "assets/shots/40-2.jpg",
-      "assets/shots/40-3.jpg",
-      "assets/shots/40-4.jpg",
-      "assets/shots/40-5.jpg"
+      "assets/shots/p40-1.webp",
+      "assets/shots/p40-2.webp",
+      "assets/shots/p40-3.webp",
+      "assets/shots/p40-4.webp",
+      "assets/shots/p40-5.webp"
     ],
     "highlights": [
       "جديدة"
