@@ -116,6 +116,7 @@
         .image-wrapper { width: 100%; aspect-ratio: 4 / 5; background-color: var(--input-bg); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; padding: 10px; }
         .game-image-link { display:flex; align-items:center; justify-content:center; width:100%; height:100%; cursor:pointer; }
         .game-image-link:focus-visible { outline:3px solid #007bff; outline-offset:-4px; border-radius:8px; }
+        .image-wrapper picture { display: block; width: 100%; height: 100%; }
         .image-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; transition: transform 0.6s ease; }
         .image-wrapper img.cover-contain { object-fit: contain; }
         .catalog-item:hover .image-wrapper img { transform: scale(1.08); }
@@ -592,20 +593,51 @@ body.ps4-detail-open #ps4InlineDetails{display:block}
             link.className = 'game-image-link';
             link.href = 'game.html?id=' + encodeURIComponent(game.id);
             link.setAttribute('aria-label', 'عرض تفاصيل ' + game.title);
-            const picture = document.createElement('img');
-            picture.src = game.cover || '';
-            picture.alt = 'غلاف ' + game.title;
-            const coverBase = (game.cover || '').replace(/\.webp$/, '');
-            if (coverBase && coverBase !== game.cover) {
+            // صورة الغلاف: <picture> بـAVIF للمتصفحات الحديثة، و<img> بـWebP للقديمة.
+            // كل حاجة مبنية بـappendChild وES5، وأي خطأ بيرجع لصورة WebP عادية.
+            var coverBase = (game.cover || '').replace(/\.webp$/, '');
+            var coverSizes = '(max-width:650px) 190px, 320px';
+            var coverImg = document.createElement('img');
+            coverImg.src = game.cover || '';
+            coverImg.alt = 'غلاف ' + game.title;
+            coverImg.loading = gi < 6 ? 'eager' : 'lazy';
+            coverImg.decoding = 'async';
+            if (gi < 6) { try { coverImg.fetchPriority = 'high'; } catch (e) {} }
+            var coverEl = coverImg;
+            try {
+                if (coverBase && coverBase !== game.cover && document.createElement('picture').appendChild) {
+                    var picWrap = document.createElement('picture');
+                    var srcAvif = document.createElement('source');
+                    srcAvif.type = 'image/avif';
+                    srcAvif.srcset = coverBase + '-200.avif 200w, ' + coverBase + '-360.avif 360w';
+                    srcAvif.sizes = coverSizes;
+                    picWrap.appendChild(srcAvif);
+                    var srcWebp = document.createElement('source');
+                    srcWebp.type = 'image/webp';
+                    srcWebp.srcset = coverBase + '-200.webp 200w, ' + game.cover + ' 360w';
+                    srcWebp.sizes = coverSizes;
+                    picWrap.appendChild(srcWebp);
+                    coverImg.srcset = coverBase + '-200.webp 200w, ' + game.cover + ' 360w';
+                    coverImg.sizes = coverSizes;
+                    picWrap.appendChild(coverImg);
+                    coverEl = picWrap;
+                }
+            } catch (err) { coverEl = coverImg; }
+            // لو الصورة فشلت لأي سبب (AVIF مش مدعوم أو الملف مش موجود) نرجع لصورة WebP عادية
+            coverImg.onerror = function () {
                 try {
-                    picture.srcset = coverBase + '-200.webp 200w, ' + game.cover + ' 360w';
-                    picture.sizes = '(max-width:650px) 190px, 320px';
-                } catch (e) {}
-            }
-            picture.loading = gi < 6 ? 'eager' : 'lazy';
-            picture.decoding = 'async';
-            if (gi < 6) { try { picture.fetchPriority = 'high'; } catch (e) {} }
-            link.appendChild(picture);
+                    if (coverEl !== coverImg && coverEl.parentNode) {
+                        var plain = document.createElement('img');
+                        plain.src = game.cover || '';
+                        plain.alt = coverImg.alt;
+                        plain.loading = coverImg.loading;
+                        plain.decoding = 'async';
+                        coverEl.parentNode.replaceChild(plain, coverEl);
+                        coverEl = plain;
+                    }
+                } catch (e2) {}
+            };
+            link.appendChild(coverEl);
             wrapper.appendChild(link);
             const heart=document.createElement('button');heart.type='button';heart.className='ps4-fav-btn';heart.dataset.favorite=String(game.id);heart.setAttribute('aria-label','إضافة أو إزالة '+game.title+' من المفضلة');heart.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';wrapper.appendChild(heart);
             if(Array.isArray(game.highlights)&&game.highlights.length){const x=document.createElement('span');x.className='ps4-mark-extra';x.textContent=game.highlights.join(' • ');wrapper.appendChild(x)}
